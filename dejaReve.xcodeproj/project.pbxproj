@@ -68,10 +68,10 @@
 				B4248C2C2B5965C10056FA16 /* editDream.swift */,
 				B49095BE2B5428CE009B0C6D /* UIViewControllerRepresentable.swift */,
 				B4248C302B5999CB0056FA16 /* AddDream.swift */,
+				B4248C322B599EB00056FA16 /* DetailView.swift */,
 				B487A3012B40718C00106B1D /* Dream.swift */,
 				B487A3032B40718D00106B1D /* Assets.xcassets */,
 				B487A3052B40718D00106B1D /* Preview Content */,
-				B4248C322B599EB00056FA16 /* DetailView.swift */,
 			);
 			path = dejaReve;
 			sourceTree = "<group>";
