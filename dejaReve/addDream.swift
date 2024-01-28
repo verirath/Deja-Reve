@@ -1,4 +1,6 @@
 import SwiftUI
+import Vision
+
 
 struct AddDream: View {
     
@@ -7,7 +9,7 @@ struct AddDream: View {
     @State private var dreamDate: Date = Date()
     @State private var title = ""
     @State private var descr = ""
-    @State private var mood = "Sad"
+    @State private var mood = Mood.Happy
     @State private var showDocumentCamera = false
     @State private var scannedImages = [UIImage]()
     
@@ -17,39 +19,19 @@ struct AddDream: View {
     var body: some View {
         NavigationView{
             Form {
-                VStack {
-                    Button("Scan Documents") {
-                        showDocumentCamera = true
-                    }
-                    
-                    // Display scanned images
-                    ForEach(scannedImages, id: \.self) { image in
-                        Image(uiImage: image)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                    }
-                }
-                .sheet(isPresented: $showDocumentCamera) {
-                    DocumentCameraView { scan in
-                        for pageIndex in 0..<scan.pageCount {
-                            let image = scan.imageOfPage(at: pageIndex)
-                            scannedImages.append(image)
-                        }
-                    }
-                }
                 DatePicker(selection: $dreamDate, displayedComponents: .date) {
                     Text("Dream Date")
                     
                 }
                 TextField("Title", text: $title)
-                TextField("Description", text: $descr)
-                Menu{
-                    Button("Sad", action: {mood = "Sad"})
-                    Button("Happy", action: {mood = "Happy"})
-                    Button("Neutral", action: {mood = "Neutral"})
-                    Button("Nightmare", action: {mood = "Nightmare"})
-                }label: {
-                    Text(mood)//Label(mood, systemImage: "arrow.down.line.alt")
+                TextField("Description", text: $descr, axis: .vertical)
+                    .modifier(TextFieldCameraButton(text: $descr, action: {
+                        showDocumentCamera = true
+                    }))
+                Picker("Mood", selection: $mood ) {
+                    ForEach(Mood.allCases) { mood in
+                        Text(mood.rawValue.capitalized)
+                    }
                 }
                 Button {
                     onSaveDream(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
@@ -59,11 +41,69 @@ struct AddDream: View {
                 Text("Add")
             }
             }
-            .navigationTitle("New Dream")
+        }
+        .sheet(isPresented: $showDocumentCamera) {
+            DocumentCameraView { scan in
+                for pageIndex in 0..<scan.pageCount {
+                    let image = scan.imageOfPage(at: pageIndex)
+                    scannedImages.append(image)
+                    recognizeText(from: image)
+                }
+            }
+        }
+        .navigationTitle("New Dream")
+    }
+    
+    
+    func recognizeText(from image: UIImage) {
+        guard let cgImage = image.cgImage else { return }
+        
+        let request = VNRecognizeTextRequest { (request, error) in
+            guard error == nil else {
+                print("Error in text recognition: \(error!.localizedDescription)")
+                return
+            }
             
+            guard let observations = request.results as? [VNRecognizedTextObservation] else {
+                print("No text observations")
+                return
+            }
+            
+            let recognizedText = observations.compactMap { observation in
+                observation.topCandidates(1).first?.string
+            }.joined(separator: "\n")
+            
+            DispatchQueue.main.async {
+                self.descr += recognizedText
+            }
+        }
+        
+        let requestHandler = VNImageRequestHandler(cgImage: cgImage, options: [:])
+        try? requestHandler.perform([request])
+    }
+}
+
+struct TextFieldCameraButton: ViewModifier {
+    @Binding var text: String
+    
+    let action: () -> Void
+    
+    func body(content: Content) -> some View {
+        HStack {
+            content
+            
+            Button(
+                action: action,
+                label: {
+                    Image(systemName: "text.viewfinder")
+                        .foregroundColor(Color(UIColor.opaqueSeparator))
+                }
+            )
         }
     }
 }
+
+
 
 #Preview {
     AddDream(onSaveDream: {dream in print(dream)})

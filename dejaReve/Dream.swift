@@ -8,15 +8,23 @@
 import Foundation
 import SwiftData
 
-@Model
-final class Dream {
+enum Mood: String, Codable, CaseIterable, Identifiable {
+    case Sad
+    case Happy
+    case Neutral
+    case Nightmare
+    var id: Self { self }
+}
+
+
+@Model class Dream {
     let id = UUID()
     var timestamp: Date
     var title : String
     var descr: String
-    var mood: String
+    var mood: Mood
     
-    init(timestamp: Date, title: String, descr: String, mood:String) {
+    init(timestamp: Date, title: String, descr: String, mood: Mood) {
         self.timestamp = timestamp
         self.title = title
         self.descr = descr

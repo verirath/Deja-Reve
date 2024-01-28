@@ -21,12 +21,10 @@ struct ContentView: View {
     var body: some View {
         NavigationView{
             List{
-                ForEach(dreams){ dreams in
-                    
-                    NavigationLink(destination: DetailView(dream: dreams)){
-                        
+                ForEach(dreams){ dream in
+                    NavigationLink(destination: DetailView(dream: dream)){
                         VStack(alignment: .leading){
-                            Text(dreams.title)
+                            Text(dream.title)
                         }
                     }
                 }.onDelete(perform: deleteItems)
