@@ -25,8 +25,47 @@ struct ContentView: View {
         
         if !isUnlocked {
             VStack{
-                Text("Locked")
-            }.onAppear(perform: authenticate)
+                Spacer()
+                Text("Your dreams are sleeping right now!")
+                    .multilineTextAlignment(.center)
+                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                
+                Image(systemName: "powersleep")
+                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                
+                Spacer()
+                
+                Button {
+                    authenticate()
+                }
+            label: {
+                Text("Please unlock with FaceID")
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                
+                Image(systemName: "faceid")
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+            }
+            } .background(
+                Image("Stars")
+                    .resizable()
+                    .scaledToFill()
+                    .edgesIgnoringSafeArea(.all)
+                    .opacity(0.8)
+            )
         }else{
             NavigationView{
                 List{
@@ -95,18 +134,16 @@ struct ContentView: View {
     func authenticate() {
         let context = LAContext()
         var error: NSError?
-
-        // check whether biometric authentication is possible
+        
         if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
-            // it's possible, so go ahead and use it
             let reason = "We need to unlock your data."
 
             context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { success, authenticationError in
-                // authentication has now completed
+                
                 if success {
                     isUnlocked = true
                 } else {
-                    // there was a problem
+                   // Text("an Error occured")
                 }
             }
         } else {
@@ -114,8 +151,6 @@ struct ContentView: View {
         }
     }
 }
-
-
 
 #Preview {
     ContentView()
