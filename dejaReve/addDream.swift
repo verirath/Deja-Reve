@@ -20,23 +20,48 @@ struct AddDream: View {
     
     var body: some View {
         NavigationView{
-            Image("Stars")
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .edgesIgnoringSafeArea(.all)
             Form {
-                DatePicker(selection: $dreamDate, displayedComponents: .date) {
-                    Text("Dream Date")
+                HStack{
+                    Section{
+                        Text("When was your dream?")
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        DatePicker(selection: $dreamDate, displayedComponents: .date) {}
+                            .tint(.purple)
+                    }
+                }
+                Section{
+                    Text("How do you want to name your dream?")
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .foregroundColor(.white)
+                        .shadow(
+                            color: Color.primary.opacity(0.3),
+                            radius: 3,
+                            x: 0,
+                            y: 2)
+                    TextField("Title", text: $title)
                     
                 }
-                TextField("Title", text: $title)
-                TextField("Description", text: $descr, axis: .vertical)
-                    .modifier(TextFieldCameraButton(text: $descr, action: {
-                        showDocumentCamera = true
-                    }))
-                Picker("Mood", selection: $mood ) {
-                    ForEach(Mood.allCases) { mood in
-                        Text(mood.rawValue.capitalized)
+                Section{
+                    Text("What was your dream about?")
+                    TextField("Description", text: $descr, axis: .vertical)
+                        .modifier(TextFieldCameraButton(text: $descr, action: {
+                            showDocumentCamera = true
+                        }))
+                }
+                
+                Section{
+                    Text("Which mood did your dream have?")
+                    Picker("",selection: $mood ) {
+                        ForEach(Mood.allCases) { mood in
+                            Text(mood.rawValue.capitalized)
+                            
+                        }
                     }
                 }
                 Button {
@@ -44,24 +69,49 @@ struct AddDream: View {
                     dismiss()
                 }
             label: {
-                Text("Add")
-            }
-            }.background(Color.clear)
-        }
-        .sheet(isPresented: $showDocumentCamera) {
-            DocumentCameraView { scan in
-                for pageIndex in 0..<scan.pageCount {
-                    let image = scan.imageOfPage(at: pageIndex)
-                    scannedImages.append(image)
-                    recognizeText(from: image)
+                HStack {
+                    Image(systemName: "plus")
+                    Text("Add your Dream")
                 }
             }
+            }
+            .sheet(isPresented: $showDocumentCamera) {
+                DocumentCameraView { scan in
+                    for pageIndex in 0..<scan.pageCount {
+                        let image = scan.imageOfPage(at: pageIndex)
+                        scannedImages.append(image)
+                        recognizeText(from: image)
+                    }
+                }
+            }
+            .background{
+                Image("Stars")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+                    .opacity(/*@START_MENU_TOKEN@*/0.8/*@END_MENU_TOKEN@*/)
+            }
+            .scrollContentBackground(.hidden)
+            .background(ignoresSafeAreaEdges: .all)
+            //            .navigationTitle("New Dream")
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack{
+                        Text("New Dream")
+                            .font(.system(size: 35, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .padding(.top)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                    }
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .navigationTitle("New Dream")
-        .navigationBarTitleDisplayMode(.large)
     }
-    
-    
     func recognizeText(from image: UIImage) {
         guard let cgImage = image.cgImage else { return }
         

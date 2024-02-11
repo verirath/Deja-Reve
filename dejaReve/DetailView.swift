@@ -25,11 +25,15 @@ struct DetailView: View {
                             Text("Dream Date")
                         }
                         TextField("Description:", text: $dream.descr)
+                        //                        TextField("Description", text: $descr, axis: .vertical)
+                        //                            .modifier(TextFieldCameraButton(text: $descr, action: {
+                        //                                showDocumentCamera = true
+                        //                            }))
                         Picker("Mood", selection: $dream.mood ) {
-                        ForEach(Mood.allCases) { mood in
-                            Text(mood.rawValue.capitalized)
+                            ForEach(Mood.allCases) { mood in
+                                Text(mood.rawValue.capitalized)
+                            }
                         }
-                    }
                     }
                 }
             } else {
@@ -37,7 +41,7 @@ struct DetailView: View {
                     GroupBox {
                         Text(dream.title)
                         Text(dream.timestamp, style: .date)
-                        Text(dream.descr)
+                        //TextField("Description", text: dream.de, axis: .vertical).disabled(/*@START_MENU_TOKEN@*/true/*@END_MENU_TOKEN@*/)
                         Text(dream.mood.rawValue)
                     }
                 }
@@ -56,10 +60,21 @@ struct DetailView: View {
                     
                 })
             }
-        }
+        }.background(
+            Image("Stars")
+                .resizable()
+                .scaledToFill()
+                .edgesIgnoringSafeArea(.all)
+                .opacity(0.8)
+            
+        )
     }
 }
 //
-//#Preview {
-//    DetailView()
-//}
+struct DetailView_Previews: PreviewProvider {
+    @State static var mockDream = Dream(timestamp: Date() , title: "Sample Dream", descr: "This is a dream description.", mood: .Happy)
+    
+    static var previews: some View {
+        DetailView(dream: mockDream)
+    }
+}

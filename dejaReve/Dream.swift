@@ -13,6 +13,7 @@ enum Mood: String, Codable, CaseIterable, Identifiable {
     case Happy
     case Neutral
     case Nightmare
+    case Funny
     var id: Self { self }
 }
 
