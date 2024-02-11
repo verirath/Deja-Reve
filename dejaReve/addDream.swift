@@ -20,11 +20,13 @@ struct AddDream: View {
     
     var body: some View {
         NavigationView{
+    
             Form {
-                HStack{
+               
+                HStack {
                     Section{
                         Text("When was your dream?")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                             .shadow(
                                 color: Color.primary.opacity(0.3),
@@ -33,37 +35,110 @@ struct AddDream: View {
                                 y: 2)
                         DatePicker(selection: $dreamDate, displayedComponents: .date) {}
                             .tint(.purple)
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
                     }
-                }
-                Section{
-                    Text("How do you want to name your dream?")
-                        .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(
-                            color: Color.primary.opacity(0.3),
-                            radius: 3,
-                            x: 0,
-                            y: 2)
-                    TextField("Title", text: $title)
-                    
-                }
-                Section{
-                    Text("What was your dream about?")
-                    TextField("Description", text: $descr, axis: .vertical)
-                        .modifier(TextFieldCameraButton(text: $descr, action: {
-                            showDocumentCamera = true
-                        }))
-                }
+                }.listRowBackground(Color.clear)
+                    .padding()
+                    .background(.ultraThinMaterial)
+                    .mask {
+                        RoundedRectangle(cornerRadius: 20)
+                    }
                 
-                Section{
-                    Text("Which mood did your dream have?")
-                    Picker("",selection: $mood ) {
-                        ForEach(Mood.allCases) { mood in
-                            Text(mood.rawValue.capitalized)
-                            
-                        }
+                
+                VStack(alignment: .leading) {
+                    Section{
+                        Text("How do you want to name your dream?")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        TextField("Title", text: $title)
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
                     }
-                }
+                }.listRowBackground(Color.clear)
+                    .padding()
+                    .background(.ultraThinMaterial)
+                    .mask {
+                        RoundedRectangle(cornerRadius: 20)
+                    }
+                
+                VStack (alignment: .leading) {
+                    Section{
+                        Text("What was your dream about?")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        
+                        
+                        TextField("Description", text: $descr, axis: .vertical)
+                            .modifier(TextFieldCameraButton(text: $descr, action: {
+                                showDocumentCamera = true
+                            }))
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                    }
+                }.listRowBackground(Color.clear)
+                    .padding()
+                    .background(.ultraThinMaterial)
+                    .mask {
+                        RoundedRectangle(cornerRadius: 20)
+                    }
+                
+                VStack (alignment: .leading){
+                    Section{
+                        Text("Which mood did your dream have?")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        Picker("",selection: $mood ) {
+                            ForEach(Mood.allCases) { mood in
+                                Text(mood.rawValue.capitalized)
+                                
+                            }
+                        }    
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                    }
+                }.listRowBackground(Color.clear)
+                    .padding()
+                    .background(.ultraThinMaterial)
+                    .mask {
+                        RoundedRectangle(cornerRadius: 20)
+                    }
+                
                 Button {
                     onSaveDream(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
                     dismiss()
@@ -71,9 +146,31 @@ struct AddDream: View {
             label: {
                 HStack {
                     Image(systemName: "plus")
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
                     Text("Add your Dream")
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                    
                 }
             }
+            .listRowBackground(Color.clear)
+                .padding()
+                .background(.ultraThinMaterial)
+                .mask {
+                    RoundedRectangle(cornerRadius: 20)
+                }
+                
             }
             .sheet(isPresented: $showDocumentCamera) {
                 DocumentCameraView { scan in
@@ -99,6 +196,15 @@ struct AddDream: View {
                     HStack{
                         Text("New Dream")
                             .font(.system(size: 35, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .padding(.top)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        Image(systemName: "moon.stars.fill")
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                             .padding(.top)
                             .shadow(
