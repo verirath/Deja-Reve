@@ -23,95 +23,96 @@ struct ContentView: View {
     
     var body: some View {
         
-                if !isUnlocked {
-                    VStack{
-                        Spacer()
-                        Text("Your dreams are sleeping right now!")
-                            .multilineTextAlignment(.center)
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-        
-                        Image(systemName: "powersleep")
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-        
-                        Spacer()
-        
-                        Button {
-                            authenticate()
-                        }
-                    label: {
-                        Text("Please unlock with FaceID")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-        
-                        Image(systemName: "faceid")
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                    }
-                    } .background(
-                        Image("Stars")
-                            .resizable()
-                            .scaledToFill()
-                            .edgesIgnoringSafeArea(.all)
-                            .opacity(0.8)
-                    )
-                }else{
-        NavigationView {
-            List{
-                ForEach(dreams){ dream in
-                    NavigationLink(destination: DetailView(dream: dream)){
-                        VStack(alignment: .leading){
-                            Text(dream.title)
-                        }
-                    }
-                }.onDelete(perform: deleteItems)
+        if !isUnlocked {
+            VStack{
+                Spacer()
+                Text("Your dreams are sleeping right now!")
+                    .multilineTextAlignment(.center)
+                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                
+                Image(systemName: "powersleep")
+                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                
+                Spacer()
+                
+                Button {
+                    authenticate()
+                }
+            label: {
+                Text("Please unlock with FaceID")
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                
+                Image(systemName: "faceid")
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
             }
-            .background(
+            } .background(
                 Image("Stars")
                     .resizable()
                     .scaledToFill()
-                    .ignoresSafeArea()
+                    .edgesIgnoringSafeArea(.all)
                     .opacity(0.8)
             )
-            .scrollContentBackground(.hidden)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    HStack{
-                        Text("My Dreams")
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .padding(.top)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        Image(systemName: "moon.stars.fill")
-                            .foregroundColor(.white)
-                        Spacer()
-                        
+        }else{
+            NavigationView {
+                List{
+                    ForEach(dreams){ dream in
+                        NavigationLink(destination: DetailView(dream: dream)){
+                            VStack(alignment: .leading){
+                                Text(dream.title)
+                            }
+                        }
+                    }.onDelete(perform: deleteItems)
+                }
+                .background(
+                    Image("Stars")
+                        .resizable()
+                        .scaledToFill()
+                        .ignoresSafeArea()
+                        .opacity(0.8)
+                )
+                .scrollContentBackground(.hidden)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        HStack{
+                            Text("My Dreams")
+                                .font(.system(size: 35, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .padding(.top)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            Image(systemName: "moon.stars.fill")
+                                .foregroundColor(.white)
+                            Spacer()
+                            
+                        }
                     }
                 }
-            }
-            .toolbar{
-                ToolbarItem{
-                    NavigationLink(destination: AddDream(onSaveDream: {dream in addItem(dream)})) {
-                        Image(systemName: "plus")
-                            .foregroundColor(.white)
-                            .font(.system(size: 25))
-                            .padding(.top)
+                .toolbar{
+                    ToolbarItem{
+                        NavigationLink(destination: AddDream(onSaveDream: {dream in addItem(dream)})) {
+                            Image(systemName: "plus")
+                                .foregroundColor(.white)
+                                .font(.system(size: 25))
+                                .padding(.top)
+                        }
                     }
                 }
             }
