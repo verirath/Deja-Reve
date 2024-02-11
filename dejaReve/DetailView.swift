@@ -17,6 +17,8 @@ struct DetailView: View {
         NavigationView{
             if(editing) {
                 VStack{
+                    Image("Clouds")
+                        .clipShape(/*@START_MENU_TOKEN@*/Circle()/*@END_MENU_TOKEN@*/)
                     Form{
                         TextField("Title", text: $dream.title)
                         DatePicker(selection: $dream.timestamp, displayedComponents: .date) {
@@ -32,7 +34,12 @@ struct DetailView: View {
                 }
             } else {
                 VStack {
-                    Text(dream.title)
+                    GroupBox {
+                        Text(dream.title)
+                        Text(dream.timestamp, style: .date)
+                        Text(dream.descr)
+                        Text(dream.mood.rawValue)
+                    }
                 }
             }
             

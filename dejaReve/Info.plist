@@ -4,6 +4,8 @@
 <dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Test</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>We need to unlock your data</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

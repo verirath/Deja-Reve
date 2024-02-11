@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B4248C2D2B5965C10056FA16 /* editDream.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4248C2C2B5965C10056FA16 /* editDream.swift */; };
 		B4248C312B5999CB0056FA16 /* AddDream.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4248C302B5999CB0056FA16 /* AddDream.swift */; };
 		B4248C332B599EB00056FA16 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4248C322B599EB00056FA16 /* DetailView.swift */; };
 		B487A2FE2B40718C00106B1D /* dejaReveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B487A2FD2B40718C00106B1D /* dejaReveApp.swift */; };
@@ -16,10 +15,10 @@
 		B487A3042B40718D00106B1D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B487A3032B40718D00106B1D /* Assets.xcassets */; };
 		B487A3072B40718D00106B1D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B487A3062B40718D00106B1D /* Preview Assets.xcassets */; };
 		B49095BF2B5428CE009B0C6D /* UIViewControllerRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B49095BE2B5428CE009B0C6D /* UIViewControllerRepresentable.swift */; };
+		B4DA456E2B78E39B00ACABEC /* WeatherKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B4DA456D2B78E39B00ACABEC /* WeatherKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		B4248C2C2B5965C10056FA16 /* editDream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = editDream.swift; sourceTree = "<group>"; };
 		B4248C302B5999CB0056FA16 /* AddDream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDream.swift; sourceTree = "<group>"; };
 		B4248C322B599EB00056FA16 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
 		B487A2FA2B40718C00106B1D /* dejaReve.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dejaReve.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -30,6 +29,7 @@
 		B487A3062B40718D00106B1D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B49095BE2B5428CE009B0C6D /* UIViewControllerRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIViewControllerRepresentable.swift; sourceTree = "<group>"; };
 		B49095C02B543F5B009B0C6D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B4DA456D2B78E39B00ACABEC /* WeatherKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WeatherKit.framework; path = System/Library/Frameworks/WeatherKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B4DA456E2B78E39B00ACABEC /* WeatherKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -48,6 +49,7 @@
 			children = (
 				B487A2FC2B40718C00106B1D /* dejaReve */,
 				B487A2FB2B40718C00106B1D /* Products */,
+				B4DA456C2B78E39B00ACABEC /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -65,7 +67,6 @@
 				B49095C02B543F5B009B0C6D /* Info.plist */,
 				B487A2FD2B40718C00106B1D /* dejaReveApp.swift */,
 				B487A2FF2B40718C00106B1D /* ContentView.swift */,
-				B4248C2C2B5965C10056FA16 /* editDream.swift */,
 				B49095BE2B5428CE009B0C6D /* UIViewControllerRepresentable.swift */,
 				B4248C302B5999CB0056FA16 /* AddDream.swift */,
 				B4248C322B599EB00056FA16 /* DetailView.swift */,
@@ -82,6 +83,14 @@
 				B487A3062B40718D00106B1D /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		B4DA456C2B78E39B00ACABEC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B4DA456D2B78E39B00ACABEC /* WeatherKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -159,7 +168,6 @@
 				B487A2FE2B40718C00106B1D /* dejaReveApp.swift in Sources */,
 				B4248C332B599EB00056FA16 /* DetailView.swift in Sources */,
 				B4248C312B5999CB0056FA16 /* AddDream.swift in Sources */,
-				B4248C2D2B5965C10056FA16 /* editDream.swift in Sources */,
 				B49095BF2B5428CE009B0C6D /* UIViewControllerRepresentable.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

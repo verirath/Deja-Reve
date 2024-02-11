@@ -1,6 +1,8 @@
 import SwiftUI
 import Vision
-
+import WeatherKit
+import CoreLocation
+import CoreLocationUI
 
 struct AddDream: View {
     
@@ -18,6 +20,10 @@ struct AddDream: View {
     
     var body: some View {
         NavigationView{
+            Image("Stars")
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .edgesIgnoringSafeArea(.all)
             Form {
                 DatePicker(selection: $dreamDate, displayedComponents: .date) {
                     Text("Dream Date")
@@ -40,7 +46,7 @@ struct AddDream: View {
             label: {
                 Text("Add")
             }
-            }
+            }.background(Color.clear)
         }
         .sheet(isPresented: $showDocumentCamera) {
             DocumentCameraView { scan in
@@ -52,6 +58,7 @@ struct AddDream: View {
             }
         }
         .navigationTitle("New Dream")
+        .navigationBarTitleDisplayMode(.large)
     }
     
     
