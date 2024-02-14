@@ -1,12 +1,11 @@
 import SwiftUI
 import Vision
-import WeatherKit
-import CoreLocation
-import CoreLocationUI
+import AVFoundation
 
 struct AddDream: View {
     
     @Environment (\.dismiss) var dismiss
+
     
     @State private var dreamDate: Date = Date()
     @State private var title = ""
@@ -218,6 +217,34 @@ struct AddDream: View {
             .navigationBarTitleDisplayMode(.inline)
         }
     }
+    
+//    var audioRecorder: AVAudioRecorder?
+//
+//    func setupRecorder() throws {
+//        let recordingSettings = [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 12000, AVNumberOfChannelsKey: 1, AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue]
+//        let documentPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+//        let audioFilename = documentPath.appendingPathComponent("recording.m4a")
+//        
+//        audioRecorder = try AVAudioRecorder(url: audioFilename, settings: recordingSettings)
+//        audioRecorder?.prepareToRecord()
+//    }
+//    
+//    func requestRecordPermission() {
+//        AVAudioSession.sharedInstance().requestRecordPermission { granted in
+//            if granted {
+//                // Permission granted
+//            } else {
+//                // Handle permission denied
+//            }
+//        }
+//    }
+//    
+//    func setupAudioSession() throws {
+//        let audioSession = AVAudioSession.sharedInstance()
+//        try audioSession.setCategory(.playAndRecord, mode: .default)
+//        try audioSession.setActive(true)
+//    }
+    
     func recognizeText(from image: UIImage) {
         guard let cgImage = image.cgImage else { return }
         

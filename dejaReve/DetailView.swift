@@ -17,26 +17,108 @@ struct DetailView: View {
         NavigationView{
             if(editing) {
                 VStack{
-                    Image("Clouds")
-                        .clipShape(/*@START_MENU_TOKEN@*/Circle()/*@END_MENU_TOKEN@*/)
                     Form{
-                        TextField("Title", text: $dream.title)
-                        DatePicker(selection: $dream.timestamp, displayedComponents: .date) {
-                            Text("Dream Date")
-                        }
-                        TextField("Description:", text: $dream.descr)
-                        //                        TextField("Description", text: $descr, axis: .vertical)
-                        //                            .modifier(TextFieldCameraButton(text: $descr, action: {
-                        //                                showDocumentCamera = true
-                        //                            }))
-                        Picker("Mood", selection: $dream.mood ) {
-                            ForEach(Mood.allCases) { mood in
-                                Text(mood.rawValue.capitalized)
+                        VStack{
+                            Section{
+                                Text("Edit the title of the dream")
+                                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                                    .foregroundColor(.purple)
+                                    .padding(.top)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                
+                                TextField("Title", text: $dream.title)
                             }
                         }
+                        .listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                        
+                        VStack{
+                            Section{
+                                Text("Edit the date of the dream")
+                                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                                    .foregroundColor(.purple)
+                                    .padding(.top)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                
+                                DatePicker(selection: $dream.timestamp, displayedComponents: .date) {
+                                    Text("Dream Date")
+                                }
+                            }
+                        }
+                        .listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                        
+                        VStack{
+                            Section{
+                                Text("Change the description of the dream")
+                                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                                    .foregroundColor(.purple)
+                                    .padding(.top)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                
+                                TextField("Description:", text: $dream.descr)
+                                //                        TextField("Description", text: $descr, axis: .vertical)
+                                //                            .modifier(TextFieldCameraButton(text: $descr, action: {
+                                //                                showDocumentCamera = true
+                                //                            }))
+                            }
+                        }
+                        .listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                        
+                        HStack{
+                            Section{
+                                Text("Change the mood of the dream")
+                                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                                    .foregroundColor(.purple)
+                                    .padding(.top)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                
+                                Picker("", selection: $dream.mood ) {
+                                    ForEach(Mood.allCases) { mood in
+                                        Text(mood.rawValue.capitalized)
+                                    }
+                                }
+                                
+                            }
+                            
+                        } .listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
                     }
                 }
-            } else {
+                }else {
                 VStack (spacing: 40){
                     HStack{
                         Text(dream.title)
@@ -123,7 +205,13 @@ struct DetailView: View {
                 })
                 
             }
-        }
+        }.background(
+            Image("Stars")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .opacity(0.8)
+        )
     }
 }
 //
