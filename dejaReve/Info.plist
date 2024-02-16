@@ -4,8 +4,10 @@
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>If the user wants to record an audio where they describe the dream</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>You can view a text transcript to descripe your dream</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Test</string>
+	<string>you can make a photo and then the text will be saved as your dream description</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>We need to unlock your data</string>
 	<key>CFBundleDocumentTypes</key>
