@@ -26,157 +26,147 @@ struct AddDream: View {
     let onSaveDream: (Dream) -> Void
     
     var body: some View {
-        NavigationView{
-            
-            Form {
+        TabView{
+            NavigationView{
                 
-                HStack {
-                    Section{
-                        Text("When was your dream?")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        DatePicker(selection: $dreamDate, displayedComponents: .date) {}
-                            .tint(.purple)
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                    }
-                }.listRowBackground(Color.clear)
-                    .padding()
-                    .background(.ultraThinMaterial)
-                    .mask {
-                        RoundedRectangle(cornerRadius: 20)
-                    }
-                
-                
-                VStack(alignment: .leading) {
-                    Section{
-                        Text("How do you want to name your dream?")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        TextField("Title", text: $title)
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                    }
-                }.listRowBackground(Color.clear)
-                    .padding()
-                    .background(.ultraThinMaterial)
-                    .mask {
-                        RoundedRectangle(cornerRadius: 20)
-                    }
-                
-                VStack (alignment: .leading) {
-                    Section{
-                        Text("What was your dream about?")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        
-                        
-                        TextField("Description", text: $descr, axis: .vertical)
-                            .modifier(TextFieldCameraButton(text: $descr, action: {
-                                showDocumentCamera = true
-                            }))
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        
-                        Text("You can also record your dream")
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        
-                        if vm.isRecording {
-                            VStack(alignment : .leading , spacing : -5){
-                                HStack (spacing : 3) {
-                                    Image(systemName: vm.isRecording && vm.toggleColor ? "circle.fill" : "circle")
-                                        .font(.system(size:10))
-                                        .foregroundColor(.red)
-                                    Text("Rec")
-                                }
-                            }
-                            
-                        } else {
-                            VStack{
-                                Text("Press the Recording Button below")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .shadow(
-                                        color: Color.primary.opacity(0.3),
-                                        radius: 3,
-                                        x: 0,
-                                        y: 2)
-                            }
-                        }
-                        
-                        HStack {
-                            Image(systemName: vm.isRecording ? "stop.circle.fill" : "mic.circle.fill")
+                Form {
+                    
+                    HStack {
+                        Section{
+                            Text("When was your dream?")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
-                                .font(.system(size: 30))
-                                .onTapGesture {
-                                    if vm.isRecording == true {
-                                        vm.stopRecording()
-                                    } else {
-                                        vm.startRecording()
-                                        
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            DatePicker(selection: $dreamDate, displayedComponents: .date) {}
+                                .tint(.purple)
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                            
+                        }
+                    }.listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                    
+                    
+                    VStack(alignment: .leading) {
+                        Section{
+                            Text("How do you want to name your dream?")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            TextField("Title", text: $title)
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                            
+                        }
+                    }.listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                
+                    
+                    VStack (alignment: .leading) {
+                        Section{
+                            Text("What was your dream about?")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            
+                            
+                            TextField("Description", text: $descr)
+                                .modifier(TextFieldCameraButton(text: $descr, action: {
+                                    showDocumentCamera = true
+                                }))
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                            
+                            
+                            Text("You can also record your dream")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            
+                            if vm.isRecording {
+                                VStack(alignment : .leading , spacing : -5){
+                                    HStack (spacing : 3) {
+                                        Image(systemName: vm.isRecording && vm.toggleColor ? "circle.fill" : "circle")
+                                            .font(.system(size:10))
+                                            .foregroundColor(.red)
+                                        Text("Rec")
                                     }
                                 }
+                                
+                            } else {
+                                VStack{
+                                    Text("Press the Recording Button below")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                }
+                            }
                             
-                            VStack{
-                                ForEach(vm.recordingsList, id: \.createdAt) { recording in
-                                    VStack{
-                                        HStack{
-                                            Button(action: {
-                                                if recording.isPlaying == true {
-                                                    vm.stopPlaying(url: recording.fileURL)
-                                                }else{
-                                                    vm.startPlaying(url: recording.fileURL)
-                                                }
-                                            }) {
-                                                Image(systemName: recording.isPlaying ? "stop.fill" : "play.fill")
-                                                    .foregroundColor(.white)
-                                                    .font(.system(size:20))
-                                            }
-                                                Text("\(recording.fileURL.lastPathComponent)")
-                                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                                .foregroundColor(.white)
-                                                .shadow(
-                                                    color: Color.primary.opacity(0.3),
-                                                    radius: 3,
-                                                    x: 0,
-                                                    y: 2)
+                            HStack {
+                                Image(systemName: vm.isRecording ? "stop.circle.fill" : "mic.circle.fill")
+                                    .foregroundColor(.white)
+                                    .font(.system(size: 30))
+                                    .onTapGesture {
+                                        if vm.isRecording == true {
+                                            vm.stopRecording()
+                                        } else {
+                                            vm.startRecording()
                                             
+                                        }
+                                    }
+                                
+                                VStack{
+                                    ForEach(vm.recordingsList, id: \.createdAt) { recording in
+                                        VStack{
+                                            HStack{
+                                                Button(action: {
+                                                    if recording.isPlaying == true {
+                                                        vm.stopPlaying(url: recording.fileURL)
+                                                    }else{
+                                                        vm.startPlaying(url: recording.fileURL)
+                                                    }
+                                                }) {
+                                                    Image(systemName: recording.isPlaying ? "stop.fill" : "play.fill")
+                                                        .foregroundColor(.white)
+                                                        .font(.system(size:20))
+                                                }
+                                                Text("\(recording.fileURL.lastPathComponent)")
+                                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                                    .foregroundColor(.white)
+                                                    .shadow(
+                                                        color: Color.primary.opacity(0.3),
+                                                        radius: 3,
+                                                        x: 0,
+                                                        y: 2)
+                                                
                                                 Button(action: {
                                                     vm.deleteRecording(url:recording.fileURL)
                                                 }) {
@@ -184,30 +174,60 @@ struct AddDream: View {
                                                         .foregroundColor(.red)
                                                         .font(.system(size:20))
                                                 }
-                                       
-                                        }.padding()
-                                    }
-                                    .frame()
-                                    .listRowBackground(Color.clear)
-                                    .background(.ultraThinMaterial)
-                                    .mask {
-                                        RoundedRectangle(cornerRadius: 20)
+                                                
+                                            }.padding()
+                                        }
+                                        .listRowBackground(Color.clear)
+                                        .background(.ultraThinMaterial)
+                                        .mask {
+                                            RoundedRectangle(cornerRadius: 20)
+                                        }
                                     }
                                 }
                             }
+                            
                         }
-                        
+                    }.listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                    
+                    VStack (alignment: .leading){
+                        Section{
+                            Text("Which mood did your dream have?")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            Picker("",selection: $mood ) {
+                                ForEach(Mood.allCases) { mood in
+                                    Text(mood.rawValue.capitalized)
+                                    
+                                }
+                            }
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            
+                        }
+                    }.listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                    
+                    Button {
+                        onSaveDream(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
+                        dismiss()
                     }
-                }.listRowBackground(Color.clear)
-                    .padding()
-                    .background(.ultraThinMaterial)
-                    .mask {
-                        RoundedRectangle(cornerRadius: 20)
-                    }
-                
-                VStack (alignment: .leading){
-                    Section{
-                        Text("Which mood did your dream have?")
+                label: {
+                    HStack {
+                        Image(systemName: "plus")
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                             .shadow(
@@ -215,104 +235,73 @@ struct AddDream: View {
                                 radius: 3,
                                 x: 0,
                                 y: 2)
-                        Picker("",selection: $mood ) {
-                            ForEach(Mood.allCases) { mood in
-                                Text(mood.rawValue.capitalized)
-                                
-                            }
-                        }
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(
-                            color: Color.primary.opacity(0.3),
-                            radius: 3,
-                            x: 0,
-                            y: 2)
+                        Text("Add your Dream")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        
                     }
-                }.listRowBackground(Color.clear)
-                    .padding()
-                    .background(.ultraThinMaterial)
-                    .mask {
-                        RoundedRectangle(cornerRadius: 20)
-                    }
-                
-                Button {
-                    onSaveDream(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
-                    dismiss()
                 }
-            label: {
-                HStack {
-                    Image(systemName: "plus")
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(
-                            color: Color.primary.opacity(0.3),
-                            radius: 3,
-                            x: 0,
-                            y: 2)
-                    Text("Add your Dream")
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(
-                            color: Color.primary.opacity(0.3),
-                            radius: 3,
-                            x: 0,
-                            y: 2)
+                .listRowBackground(Color.clear)
+                .padding()
+                .background(.ultraThinMaterial)
+                .mask {
+                    RoundedRectangle(cornerRadius: 20)
+                }
                     
                 }
-            }
-            .listRowBackground(Color.clear)
-            .padding()
-            .background(.ultraThinMaterial)
-            .mask {
-                RoundedRectangle(cornerRadius: 20)
-            }
+                .sheet(isPresented: $showDocumentCamera) {
+                    DocumentCameraView { scan in
+                        for pageIndex in 0..<scan.pageCount {
+                            let image = scan.imageOfPage(at: pageIndex)
+                            scannedImages.append(image)
+                            recognizeText(from: image)
+                        }
+                    }
+                }
                 
-            }
-            .sheet(isPresented: $showDocumentCamera) {
-                DocumentCameraView { scan in
-                    for pageIndex in 0..<scan.pageCount {
-                        let image = scan.imageOfPage(at: pageIndex)
-                        scannedImages.append(image)
-                        recognizeText(from: image)
+                .background{
+                    Image("Stars")
+                        .resizable()
+                        .scaledToFill()
+                        .ignoresSafeArea()
+                        .opacity(/*@START_MENU_TOKEN@*/0.8/*@END_MENU_TOKEN@*/)
+                }
+                .scrollContentBackground(.hidden)
+                .background(ignoresSafeAreaEdges: .all)
+                //            .navigationTitle("New Dream")
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        HStack{
+                            Text("New Dream")
+                                .font(.system(size: 35, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .padding(.top)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            Image(systemName: "moon.stars.fill")
+                                .font(.system(size: 20, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .padding(.top)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                        }
                     }
                 }
+                
+                .navigationBarTitleDisplayMode(.inline)
             }
-            .background{
-                Image("Stars")
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-                    .opacity(/*@START_MENU_TOKEN@*/0.8/*@END_MENU_TOKEN@*/)
-            }
-            .scrollContentBackground(.hidden)
-            .background(ignoresSafeAreaEdges: .all)
-            //            .navigationTitle("New Dream")
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    HStack{
-                        Text("New Dream")
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .padding(.top)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        Image(systemName: "moon.stars.fill")
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .padding(.top)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                    }
-                }
-            }
-            .navigationBarTitleDisplayMode(.inline)
+            
         }
     }
     
@@ -546,6 +535,7 @@ struct TextFieldCameraButton: ViewModifier {
             )
         }
     }
+    
 }
 
 

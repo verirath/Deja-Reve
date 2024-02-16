@@ -11,6 +11,8 @@ import LocalAuthentication
 
 struct ContentView: View {
     
+    @ObservedObject var userPreferences = UserPreferences()
+    
     @State private var isUnlocked = false
     
     @Environment(\.modelContext) private var modelContext
@@ -23,89 +25,98 @@ struct ContentView: View {
     
     var body: some View {
         
-//        if !isUnlocked {
-//            VStack{
-//                Spacer()
-//                Text("Your dreams are sleeping right now!")
-//                    .multilineTextAlignment(.center)
-//                    .font(.system(size: 35, weight: .bold, design: .rounded))
-//                    .foregroundColor(.white)
-//                    .shadow(
-//                        color: Color.primary.opacity(0.3),
-//                        radius: 3,
-//                        x: 0,
-//                        y: 2)
-//                
-//                Image(systemName: "powersleep")
-//                    .font(.system(size: 35, weight: .bold, design: .rounded))
-//                    .foregroundColor(.white)
-//                    .shadow(
-//                        color: Color.primary.opacity(0.3),
-//                        radius: 3,
-//                        x: 0,
-//                        y: 2)
-//                
-//                Spacer()
-//                
-//                Button {
-//                    authenticate()
-//                }
-//            label: {
-//                Text("Please unlock with FaceID")
-//                    .font(.system(size: 15, weight: .bold, design: .rounded))
-//                    .foregroundColor(.white)
-//                
-//                Image(systemName: "faceid")
-//                    .font(.system(size: 20, weight: .bold, design: .rounded))
-//                    .foregroundColor(.white)
-//            }
-//            } .background(
-//                Image("Stars")
-//                    .resizable()
-//                    .scaledToFill()
-//                    .edgesIgnoringSafeArea(.all)
-//                    .opacity(0.8)
-//            )
-//        }else{
-        NavigationView {
-            List{
-                ForEach(dreams){ dream in
-                    NavigationLink(destination: DetailView(dream: dream)){
-                        VStack(alignment: .leading){
-                            Text(dream.title)
-                        }
-                    }
-                }.onDelete(perform: deleteItems)
+        if !isUnlocked {
+            VStack{
+                Spacer()
+                Text("Your dreams are sleeping right now!")
+                    .multilineTextAlignment(.center)
+                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                
+                Image(systemName: "powersleep")
+                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                
+                Spacer()
+                
+                
+                Button {
+                    authenticate()
+                }
+            label: {
+                Text("Please unlock with Face ID")
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                
+                Image(systemName: "faceid")
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
             }
-            .background(
+            } .background(
                 Image("Stars")
                     .resizable()
                     .scaledToFill()
-                    .ignoresSafeArea()
+                    .edgesIgnoringSafeArea(.all)
                     .opacity(0.8)
             )
-            .scrollContentBackground(.hidden)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    HStack{
-                        Text("My Dreams")
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .padding(.top)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        Image(systemName: "moon.stars.fill")
-                            .foregroundColor(.white)
-                        Spacer()
-                        
+        }else{
+            NavigationView {
+                List{
+                    ForEach(dreams){ dream in
+                        NavigationLink(destination: DetailView(dream: dream)){
+                            VStack(alignment: .leading){
+                                Text(dream.title)
+                            }
+                        }
+                    }.onDelete(perform: deleteItems)
+                   
+                    VStack {
+                                    Text("Settings")
+                                    NavigationLink(destination: Settings()) {
+                              
+                                    }
+                                }
+                    
+                }
+                .background(
+                    Image("Stars")
+                        .resizable()
+                        .scaledToFill()
+                        .ignoresSafeArea()
+                        .opacity(0.8)
+                )
+                .scrollContentBackground(.hidden)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        HStack{
+                            Text("My Dreams")
+                                .font(.system(size: 35, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .padding(.top)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            Image(systemName: "moon.stars.fill")
+                                .foregroundColor(.white)
+                            Spacer()
+                            
+                        }
                     }
                 }
-            }
-
+                
                 .toolbar{
                     ToolbarItem{
                         NavigationLink(destination: AddDream(onSaveDream: {dream in addItem(dream)})) {
@@ -116,8 +127,10 @@ struct ContentView: View {
                         }
                     }
                 }
+               
             }
         }
+    }
     
     
     private func addItem(_ dream: Dream) {
@@ -135,24 +148,44 @@ struct ContentView: View {
     }
     
     func authenticate() {
-        let context = LAContext()
-        var error: NSError?
-        
-        if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
-            let reason = "We need to unlock your data."
-            
-            context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { success, authenticationError in
-                
-                if success {
-                    isUnlocked = true
-                } else {
-                    // Text("an Error occured")
-                }
-            }
-        } else {
-            // no biometrics
-        }
-    }
+          // First, check if the user has enabled Face ID.
+          let isFaceIDEnabled = UserDefaults.standard.bool(forKey: "isFaceIDEnabled")
+          
+          guard isFaceIDEnabled else {
+              // If Face ID is not enabled, consider the item unlocked or handle as needed.
+              // This could mean skipping Face ID authentication or falling back to a password.
+              isUnlocked = true
+              return
+          }
+          
+          let context = LAContext()
+          var error: NSError?
+          
+          if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
+              let reason = "We need to unlock your data."
+              
+              context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { success, authenticationError in
+                  
+                  DispatchQueue.main.async {
+                      if success {
+                          self.isUnlocked = true
+                      } else {
+                          // Handle authentication failure
+                          // For example, show an error message to the user or log the error.
+                          print("Authentication failed: \(String(describing: authenticationError))")
+                      }
+                  }
+              }
+          } else {
+              // This else block runs if the device does not support Face ID/Touch ID
+              // or if biometrics are not enrolled. You might want to unlock or alert
+              // the user depending on your app's functionality.
+              DispatchQueue.main.async {
+                  self.isUnlocked = true // or handle differently if needed.
+                  print("ELSE")
+              }
+          }
+      }
 }
 
 #Preview {

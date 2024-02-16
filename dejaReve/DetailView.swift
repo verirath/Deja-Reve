@@ -14,6 +14,7 @@ struct DetailView: View {
     @State var editing = false
     
     var body: some View {
+        
         NavigationView{
             if(editing) {
                 VStack{
@@ -21,9 +22,8 @@ struct DetailView: View {
                         VStack{
                             Section{
                                 Text("Edit the title of the dream")
-                                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                                    .foregroundColor(.purple)
-                                    .padding(.top)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
                                     .shadow(
                                         color: Color.primary.opacity(0.3),
                                         radius: 3,
@@ -31,6 +31,9 @@ struct DetailView: View {
                                         y: 2)
                                 
                                 TextField("Title", text: $dream.title)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                    
                             }
                         }
                         .listRowBackground(Color.clear)
@@ -43,9 +46,8 @@ struct DetailView: View {
                         VStack{
                             Section{
                                 Text("Edit the date of the dream")
-                                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                                    .foregroundColor(.purple)
-                                    .padding(.top)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
                                     .shadow(
                                         color: Color.primary.opacity(0.3),
                                         radius: 3,
@@ -54,6 +56,9 @@ struct DetailView: View {
                                 
                                 DatePicker(selection: $dream.timestamp, displayedComponents: .date) {
                                     Text("Dream Date")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        
                                 }
                             }
                         }
@@ -67,9 +72,8 @@ struct DetailView: View {
                         VStack{
                             Section{
                                 Text("Change the description of the dream")
-                                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                                    .foregroundColor(.purple)
-                                    .padding(.top)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
                                     .shadow(
                                         color: Color.primary.opacity(0.3),
                                         radius: 3,
@@ -77,10 +81,9 @@ struct DetailView: View {
                                         y: 2)
                                 
                                 TextField("Description:", text: $dream.descr)
-                                //                        TextField("Description", text: $descr, axis: .vertical)
-                                //                            .modifier(TextFieldCameraButton(text: $descr, action: {
-                                //                                showDocumentCamera = true
-                                //                            }))
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                           
                             }
                         }
                         .listRowBackground(Color.clear)
@@ -94,8 +97,8 @@ struct DetailView: View {
                             Section{
                                 Text("Change the mood of the dream")
                                     .font(.system(size: 20, weight: .bold, design: .rounded))
-                                    .foregroundColor(.purple)
-                                    .padding(.top)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
                                     .shadow(
                                         color: Color.primary.opacity(0.3),
                                         radius: 3,
@@ -106,8 +109,9 @@ struct DetailView: View {
                                     ForEach(Mood.allCases) { mood in
                                         Text(mood.rawValue.capitalized)
                                     }
-                                }
-                                
+                                }.font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                    
                             }
                             
                         } .listRowBackground(Color.clear)
@@ -123,8 +127,7 @@ struct DetailView: View {
                     HStack{
                         Text(dream.title)
                             .font(.system(size: 20, weight: .bold, design: .rounded))
-                            .foregroundColor(.purple)
-                            .padding(.top)
+                            .foregroundColor(.white)
                             .shadow(
                                 color: Color.primary.opacity(0.3),
                                 radius: 3,
@@ -144,7 +147,18 @@ struct DetailView: View {
                     VStack{
                         Section{
                             Text("The date of the dream was the")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            
                             Text(dream.timestamp, style: .date)
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -157,7 +171,18 @@ struct DetailView: View {
                     VStack{
                         Section{
                             Text("The mood of your dream was")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            
                             Text(dream.mood.rawValue)
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                               
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -170,9 +195,20 @@ struct DetailView: View {
                     VStack{
                         Section{
                             Text("This was the content of your dream")
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
                             TextEditor(text: $dream.descr)
+                                .frame(minHeight: 0, maxHeight: 150, alignment: .leading)
                                 .disabled(true)
                                 .scrollContentBackground(.hidden)
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                               
                         }
                     
                     }
@@ -212,6 +248,7 @@ struct DetailView: View {
                 .ignoresSafeArea()
                 .opacity(0.8)
         )
+        
     }
 }
 //
