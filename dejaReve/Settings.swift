@@ -5,6 +5,8 @@ struct Settings: View {
     @Environment(\.openURL) var openURL
     @ObservedObject var userPreferences = UserPreferences()
     
+    @State private var descr = ""
+    
     var body: some View {
         NavigationView {
             ZStack { // Base layer for background
