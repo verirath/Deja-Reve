@@ -53,6 +53,10 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
+                        .padding(.top, 20)
+                        .padding(.bottom, 10)
+                        .padding(.leading, 50)
+                        .padding(.trailing, 50)
                     
                     
                     VStack(alignment: .leading) {
@@ -76,6 +80,10 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
+                        .padding(.top, 20)
+                        .padding(.bottom, 10)
+                        .padding(.leading, 50)
+                        .padding(.trailing, 50)
                     
                     VStack (alignment: .leading) {
                         Section{
@@ -125,9 +133,10 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
-                    
-                    
-                    
+                        .padding(.top, 20)
+                        .padding(.bottom, 10)
+                        .padding(.leading, 50)
+                        .padding(.trailing, 50)
                     
                     VStack (alignment: .leading){
                         Section{
@@ -146,10 +155,7 @@ struct AddDream: View {
                                 }
                             }
                             .pickerStyle(.wheel)
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            
-                            
+                            .frame(minHeight: 50, maxHeight:100)
                         }
                     }.listRowBackground(Color.clear)
                         .padding()
@@ -157,6 +163,11 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
+                        .padding(.top, 20)
+                        .padding(.bottom, 10)
+                        .padding(.leading, 50)
+                        .padding(.trailing, 50)
+                    
                     
                     Button {
                         addItem(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
@@ -189,6 +200,11 @@ struct AddDream: View {
                 .mask {
                     RoundedRectangle(cornerRadius: 20)
                 }
+                .padding(.top, 20)
+                .padding(.bottom, 10)
+                .padding(.leading, 50)
+                .padding(.trailing, 50)
+                    
                     
                 }
                 .sheet(isPresented: $showDocumentCamera) {

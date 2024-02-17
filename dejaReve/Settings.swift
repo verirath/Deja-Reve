@@ -55,7 +55,7 @@ struct Settings: View {
                     }
                     .frame(maxWidth: .infinity)
                     Spacer()
-                    .padding()
+                        .padding()
                 }
                 .padding(.top, 1) // Adjust this value to match your design preferences
             }
@@ -79,33 +79,9 @@ struct Settings: View {
                         
                     }
                 }
-                ToolbarItem(placement: .bottomBar){
-                    HStack {
-                        NavigationLink(destination: Settings()) {
-                                      Text("Settings")
-                                          .foregroundColor(.white)
-                                          .padding()
-                                          .cornerRadius(10)
-                            Image(systemName: "gear")
-                                .foregroundColor(.white)
-                            .font(.system(size: 15))
-                                  }
-                        NavigationLink(destination: ContentView()) {
-                                     Text("Main")
-                                         .foregroundColor(.white)
-                                         .padding()
-                                         .cornerRadius(10)
-                            Image(systemName: "house")
-                                .foregroundColor(.white)
-                            .font(.system(size: 15))
-                                 }
-                    }.listRowBackground(Color.clear)
-                        .background(.ultraThinMaterial)
-                        .mask {
-                            RoundedRectangle(cornerRadius: 20)
-                        }
-                }
+                
             }
+            
         }
     }
 }
