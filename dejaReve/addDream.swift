@@ -9,6 +9,8 @@ struct AddDream: View {
     
     @ObservedObject var vm = VoiceViewModel()
     
+    @StateObject private var speechRecognitionManager = SpeechRecognitionManager()
+    
     @State private var showingList = false
     @State private var showingAlert = false
     
@@ -84,6 +86,21 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
+                    
+                    VStack {
+                        TextField("Describe your dream here", text: $speechRecognitionManager.transcribedText)
+                            .padding()
+                        
+                        Button(action: {
+                            do {
+                                try speechRecognitionManager.startListening()
+                            } catch {
+                                print("Failed to start listening")
+                            }
+                        }) {
+                            Text(speechRecognitionManager.isListening ? "Stop Listening" : "Start Listening")
+                        }
+                    }
                     
                     
                     VStack (alignment: .leading) {

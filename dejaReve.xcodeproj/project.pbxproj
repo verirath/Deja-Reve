@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		B4248C312B5999CB0056FA16 /* AddDream.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4248C302B5999CB0056FA16 /* AddDream.swift */; };
 		B4248C332B599EB00056FA16 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4248C322B599EB00056FA16 /* DetailView.swift */; };
+		B4803B802B80E50C007F63FF /* SpeechRecognitionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4803B7F2B80E50C007F63FF /* SpeechRecognitionManager.swift */; };
 		B487A2FE2B40718C00106B1D /* dejaReveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B487A2FD2B40718C00106B1D /* dejaReveApp.swift */; };
 		B487A3002B40718C00106B1D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B487A2FF2B40718C00106B1D /* ContentView.swift */; };
 		B487A3022B40718C00106B1D /* Dream.swift in Sources */ = {isa = PBXBuildFile; fileRef = B487A3012B40718C00106B1D /* Dream.swift */; };
@@ -26,6 +27,7 @@
 /* Begin PBXFileReference section */
 		B4248C302B5999CB0056FA16 /* AddDream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDream.swift; sourceTree = "<group>"; };
 		B4248C322B599EB00056FA16 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		B4803B7F2B80E50C007F63FF /* SpeechRecognitionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionManager.swift; sourceTree = "<group>"; };
 		B487A2FA2B40718C00106B1D /* dejaReve.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dejaReve.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B487A2FD2B40718C00106B1D /* dejaReveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = dejaReveApp.swift; sourceTree = "<group>"; };
 		B487A2FF2B40718C00106B1D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -88,6 +90,7 @@
 				B487A3032B40718D00106B1D /* Assets.xcassets */,
 				B487A3052B40718D00106B1D /* Preview Content */,
 				B4C8AC212B7FAEC100E85AE5 /* BACKUP.swift */,
+				B4803B7F2B80E50C007F63FF /* SpeechRecognitionManager.swift */,
 			);
 			path = dejaReve;
 			sourceTree = "<group>";
@@ -181,6 +184,7 @@
 				B4C8AC222B7FAEC100E85AE5 /* BACKUP.swift in Sources */,
 				B4C8AC1A2B7F98C100E85AE5 /* UserDefaults.swift in Sources */,
 				B4C8AC182B7F971200E85AE5 /* Settings.swift in Sources */,
+				B4803B802B80E50C007F63FF /* SpeechRecognitionManager.swift in Sources */,
 				B4C8AC0E2B7F6CD000E85AE5 /* RecordingListView.swift in Sources */,
 				B49095BF2B5428CE009B0C6D /* UIViewControllerRepresentable.swift in Sources */,
 			);
