@@ -14,7 +14,8 @@ struct Settings: View {
                     .ignoresSafeArea()
                     .opacity(0.8)
                 
-                // Main content layer on top of the background
+                Spacer()
+                
                 VStack(alignment: .leading, spacing: 20) {
                     Toggle(isOn: $userPreferences.isFaceIDEnabled) {
                         Text("Enable Login with Face ID")
@@ -29,7 +30,7 @@ struct Settings: View {
                     .toggleStyle(SwitchToggleStyle(tint: .purple))
                     .padding()
                     
-                    Spacer() // Pushes all content to the top
+                    Spacer()
                     
                     Button("Contact me! :)") {
                         let email = "verenarath@edu.aau.at"
@@ -59,6 +60,7 @@ struct Settings: View {
                 .padding(.top, 1) // Adjust this value to match your design preferences
             }
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     HStack{
@@ -76,6 +78,32 @@ struct Settings: View {
                         Spacer()
                         
                     }
+                }
+                ToolbarItem(placement: .bottomBar){
+                    HStack {
+                        NavigationLink(destination: Settings()) {
+                                      Text("Settings")
+                                          .foregroundColor(.white)
+                                          .padding()
+                                          .cornerRadius(10)
+                            Image(systemName: "gear")
+                                .foregroundColor(.white)
+                            .font(.system(size: 15))
+                                  }
+                        NavigationLink(destination: ContentView()) {
+                                     Text("Main")
+                                         .foregroundColor(.white)
+                                         .padding()
+                                         .cornerRadius(10)
+                            Image(systemName: "house")
+                                .foregroundColor(.white)
+                            .font(.system(size: 15))
+                                 }
+                    }.listRowBackground(Color.clear)
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
                 }
             }
         }

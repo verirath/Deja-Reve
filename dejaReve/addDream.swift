@@ -6,16 +6,7 @@ import Speech
 struct AddDream: View {
     
     @Environment (\.dismiss) var dismiss
-    
-    @ObservedObject var vm = VoiceViewModel()
-    
-    @StateObject private var speechRecognitionManager = SpeechRecognitionManager()
-    
-    @State private var showingList = false
-    @State private var showingAlert = false
-    
-    @State private var effect1 = false
-    @State private var effect2 = false
+    @Environment(\.modelContext) private var modelContext
     
     @State private var dreamDate: Date = Date()
     @State private var title = ""
@@ -24,8 +15,7 @@ struct AddDream: View {
     @State private var showDocumentCamera = false
     @State private var scannedImages = [UIImage]()
     
-    
-    let onSaveDream: (Dream) -> Void
+    @StateObject private var speechRecognitionManager = SpeechRecognitionManager()
     
     var body: some View {
         ZStack{
@@ -87,22 +77,6 @@ struct AddDream: View {
                             RoundedRectangle(cornerRadius: 20)
                         }
                     
-                    VStack {
-                        TextField("Describe your dream here", text: $speechRecognitionManager.transcribedText)
-                            .padding()
-                        
-                        Button(action: {
-                            do {
-                                try speechRecognitionManager.startListening()
-                            } catch {
-                                print("Failed to start listening")
-                            }
-                        }) {
-                            Text(speechRecognitionManager.isListening ? "Stop Listening" : "Start Listening")
-                        }
-                    }
-                    
-                    
                     VStack (alignment: .leading) {
                         Section{
                             Text("What was your dream about?")
@@ -117,100 +91,33 @@ struct AddDream: View {
                             
                             TextField("Description", text: $descr, axis: .vertical)
                                 .lineLimit(1...40)
-                                .modifier(TextFieldCameraButton(text: $descr, action: {
-                                    showDocumentCamera = true
-                                }))
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
                             
-                            
-                            Text("You can also record your dream")
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                                .shadow(
-                                    color: Color.primary.opacity(0.3),
-                                    radius: 3,
-                                    x: 0,
-                                    y: 2)
-                            
-                            if vm.isRecording {
-                                VStack(alignment : .leading , spacing : -5){
-                                    HStack (spacing : 3) {
-                                        Image(systemName: vm.isRecording && vm.toggleColor ? "circle.fill" : "circle")
-                                            .font(.system(size:10))
-                                            .foregroundColor(.red)
-                                        Text("Rec")
+                            HStack{
+                                Button(action: {
+                                    do {
+                                        try speechRecognitionManager.startListening()
+                                    } catch {
+                                        print("Failed to start listening")
                                     }
+                                }) {
+                                    Image(systemName: "mic.fill")
+                                        .padding()
                                 }
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
                                 
-                            } else {
-                                VStack{
-                                    Text("Press the Recording Button below")
-                                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                                        .foregroundColor(.white)
-                                        .shadow(
-                                            color: Color.primary.opacity(0.3),
-                                            radius: 3,
-                                            x: 0,
-                                            y: 2)
+                                Button(action: {
+                                    showDocumentCamera = true
+                                }) {
+                                    Image(systemName: "camera.fill")
+                                        .padding()
                                 }
+                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
                             }
                             
-                            HStack {
-                                Image(systemName: vm.isRecording ? "stop.circle.fill" : "mic.circle.fill")
-                                    .foregroundColor(.white)
-                                    .font(.system(size: 30))
-                                    .onTapGesture {
-                                        if vm.isRecording == true {
-                                            vm.stopRecording()
-                                        } else {
-                                            vm.startRecording(dreamTitle: title)
-                                            
-                                        }
-                                    }
-                            }
-                            
-                            VStack{
-                                ForEach(vm.recordingsList, id: \.createdAt) { recording in
-                                    VStack{
-                                        HStack{
-                                            Button(action: {
-                                                if recording.isPlaying == true {
-                                                    vm.stopPlaying(url: recording.fileURL)
-                                                }else{
-                                                    vm.startPlaying(url: recording.fileURL)
-                                                }
-                                            }) {
-                                                Image(systemName: recording.isPlaying ? "stop.fill" : "play.fill")
-                                                    .foregroundColor(.white)
-                                                    .font(.system(size:20))
-                                            }
-                                            Text("\(recording.fileURL.lastPathComponent)")
-                                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                                .foregroundColor(.white)
-                                                .shadow(
-                                                    color: Color.primary.opacity(0.3),
-                                                    radius: 3,
-                                                    x: 0,
-                                                    y: 2)
-                                            
-                                            Button(action: {
-                                                vm.deleteRecording(url:recording.fileURL)
-                                            }) {
-                                                Image(systemName:"delete.left")
-                                                    .foregroundColor(.red)
-                                                    .font(.system(size:20))
-                                            }
-                                            
-                                        }.padding()
-                                    }
-                                    .listRowBackground(Color.clear)
-                                    .background(.ultraThinMaterial)
-                                    .mask {
-                                        RoundedRectangle(cornerRadius: 20)
-                                    }
-                                }
-                            }
                         }
                     }.listRowBackground(Color.clear)
                         .padding()
@@ -218,6 +125,9 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
+                    
+                    
+                    
                     
                     VStack (alignment: .leading){
                         Section{
@@ -249,7 +159,7 @@ struct AddDream: View {
                         }
                     
                     Button {
-                        onSaveDream(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
+                        addItem(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
                         dismiss()
                     }
                 label: {
@@ -322,188 +232,10 @@ struct AddDream: View {
         }
     }
     
-    class VoiceViewModel : NSObject, ObservableObject , AVAudioPlayerDelegate{
-        
-        var audioRecorder : AVAudioRecorder!
-        var audioPlayer : AVAudioPlayer!
-        
-        var indexOfPlayer = 0
-        
-        @Published var isRecording : Bool = false
-        
-        @Published var recordingsList = [Recording]()
-        
-        @Published var countSec = 0
-        @Published var timerCount : Timer?
-        @Published var blinkingCount : Timer?
-        @Published var timer : String = "0:00"
-        @Published var toggleColor : Bool = false
-        
-        
-        var playingURL : URL?
-        
-        override init(){
-            super.init()
-            fetchAllRecording()
-            
+    private func addItem(_ dream: Dream) {
+        withAnimation {
+            modelContext.insert(dream)
         }
-        
-        func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-            
-            for i in 0..<recordingsList.count {
-                if recordingsList[i].fileURL == playingURL {
-                    recordingsList[i].isPlaying = false
-                }
-            }
-        }
-        
-        func startRecording(dreamTitle: String) {
-            
-            let recordingSession = AVAudioSession.sharedInstance()
-            do {
-                try recordingSession.setCategory(.playAndRecord, mode: .default)
-                try recordingSession.setActive(true)
-            } catch {
-                print("Cannot setup the Recording")
-            }
-            
-            let path = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            let fileName = path.appendingPathComponent("\(dreamTitle).m4a")
-            
-            
-            
-            let settings = [
-                AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
-                AVSampleRateKey: 12000,
-                AVNumberOfChannelsKey: 1,
-                AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
-            ]
-            
-            
-            do {
-                audioRecorder = try AVAudioRecorder(url: fileName, settings: settings)
-                audioRecorder.prepareToRecord()
-                audioRecorder.record()
-                isRecording = true
-                
-                blinkColor()
-                
-            } catch {
-                print("Failed to Setup the Recording")
-            }
-        }
-        
-        
-        func stopRecording(){
-            
-            audioRecorder.stop()
-            
-            isRecording = false
-            
-            blinkingCount!.invalidate()
-            
-        }
-        
-        func fetchAllRecording(){
-            
-            let path = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            let directoryContents = try! FileManager.default.contentsOfDirectory(at: path, includingPropertiesForKeys: nil)
-            
-            for i in directoryContents {
-                recordingsList.append(Recording(fileURL : i, createdAt:getFileDate(for: i), isPlaying: false))
-            }
-            
-            recordingsList.sort(by: { $0.createdAt.compare($1.createdAt) == .orderedDescending})
-            
-        }
-        
-        
-        func startPlaying(url : URL) {
-            
-            playingURL = url
-            
-            let playSession = AVAudioSession.sharedInstance()
-            
-            do {
-                try playSession.overrideOutputAudioPort(AVAudioSession.PortOverride.speaker)
-            } catch {
-                print("Playing failed in Device")
-            }
-            
-            do {
-                audioPlayer = try AVAudioPlayer(contentsOf: url)
-                audioPlayer.delegate = self
-                audioPlayer.prepareToPlay()
-                audioPlayer.play()
-                
-                for i in 0..<recordingsList.count {
-                    if recordingsList[i].fileURL == url {
-                        recordingsList[i].isPlaying = true
-                    }
-                }
-                
-            } catch {
-                print("Playing Failed")
-            }
-            
-            
-        }
-        
-        func stopPlaying(url : URL) {
-            
-            audioPlayer.stop()
-            
-            for i in 0..<recordingsList.count {
-                if recordingsList[i].fileURL == url {
-                    recordingsList[i].isPlaying = false
-                }
-            }
-        }
-        
-        
-        func deleteRecording(url : URL) {
-            
-            do {
-                try FileManager.default.removeItem(at: url)
-            } catch {
-                print("Can't delete")
-            }
-            
-            withAnimation{
-                for i in 0..<recordingsList.count {
-                    
-                    if recordingsList[i].fileURL == url {
-                        if recordingsList[i].isPlaying == true{
-                            stopPlaying(url: recordingsList[i].fileURL)
-                        }
-                        recordingsList.remove(at: i)
-                        
-                        break
-                    }
-                }
-            }
-        }
-        
-        func blinkColor() {
-            
-            blinkingCount = Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true, block: { (value) in
-                self.toggleColor.toggle()
-            })
-            
-        }
-        
-        
-        func getFileDate(for file: URL) -> Date {
-            if let attributes = try? FileManager.default.attributesOfItem(atPath: file.path) as [FileAttributeKey: Any],
-               let creationDate = attributes[FileAttributeKey.creationDate] as? Date {
-                return creationDate
-            } else {
-                return Date()
-            }
-        }
-        
-        
-        
     }
     
     func recognizeText(from image: UIImage) {
@@ -534,29 +266,7 @@ struct AddDream: View {
     }
 }
 
-struct TextFieldCameraButton: ViewModifier {
-    @Binding var text: String
-    
-    let action: () -> Void
-    
-    func body(content: Content) -> some View {
-        HStack {
-            content
-            
-            Button(
-                action: action,
-                label: {
-                    Image(systemName: "text.viewfinder")
-                        .foregroundColor(Color(UIColor.opaqueSeparator))
-                }
-            )
-        }
-    }
-    
-}
-
-
 
 #Preview {
-    AddDream(onSaveDream: {dream in print(dream)})
+    AddDream()
 }
