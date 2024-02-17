@@ -19,6 +19,8 @@
 		B4C8AC0E2B7F6CD000E85AE5 /* RecordingListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C8AC0D2B7F6CCF00E85AE5 /* RecordingListView.swift */; };
 		B4C8AC182B7F971200E85AE5 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C8AC172B7F971200E85AE5 /* Settings.swift */; };
 		B4C8AC1A2B7F98C100E85AE5 /* UserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C8AC192B7F98C100E85AE5 /* UserDefaults.swift */; };
+		B4C8AC1D2B7FA52B00E85AE5 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B4C8AC1F2B7FA52B00E85AE5 /* Localizable.strings */; };
+		B4C8AC222B7FAEC100E85AE5 /* BACKUP.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C8AC212B7FAEC100E85AE5 /* BACKUP.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +38,9 @@
 		B4C8AC0D2B7F6CCF00E85AE5 /* RecordingListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingListView.swift; sourceTree = "<group>"; };
 		B4C8AC172B7F971200E85AE5 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		B4C8AC192B7F98C100E85AE5 /* UserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaults.swift; sourceTree = "<group>"; };
+		B4C8AC1E2B7FA52B00E85AE5 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B4C8AC202B7FA53F00E85AE5 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B4C8AC212B7FAEC100E85AE5 /* BACKUP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BACKUP.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,10 +82,12 @@
 				B487A3012B40718C00106B1D /* Dream.swift */,
 				B4C8AC0B2B7F6A5600E85AE5 /* Recording.swift */,
 				B4C8AC0D2B7F6CCF00E85AE5 /* RecordingListView.swift */,
-				B487A3032B40718D00106B1D /* Assets.xcassets */,
-				B487A3052B40718D00106B1D /* Preview Content */,
 				B4C8AC172B7F971200E85AE5 /* Settings.swift */,
 				B4C8AC192B7F98C100E85AE5 /* UserDefaults.swift */,
+				B4C8AC1F2B7FA52B00E85AE5 /* Localizable.strings */,
+				B487A3032B40718D00106B1D /* Assets.xcassets */,
+				B487A3052B40718D00106B1D /* Preview Content */,
+				B4C8AC212B7FAEC100E85AE5 /* BACKUP.swift */,
 			);
 			path = dejaReve;
 			sourceTree = "<group>";
@@ -135,6 +142,7 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
 			);
 			mainGroup = B487A2F12B40718C00106B1D;
 			productRefGroup = B487A2FB2B40718C00106B1D /* Products */;
@@ -152,6 +160,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B487A3072B40718D00106B1D /* Preview Assets.xcassets in Resources */,
+				B4C8AC1D2B7FA52B00E85AE5 /* Localizable.strings in Resources */,
 				B487A3042B40718D00106B1D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -169,6 +178,7 @@
 				B4248C332B599EB00056FA16 /* DetailView.swift in Sources */,
 				B4248C312B5999CB0056FA16 /* AddDream.swift in Sources */,
 				B4C8AC0C2B7F6A5600E85AE5 /* Recording.swift in Sources */,
+				B4C8AC222B7FAEC100E85AE5 /* BACKUP.swift in Sources */,
 				B4C8AC1A2B7F98C100E85AE5 /* UserDefaults.swift in Sources */,
 				B4C8AC182B7F971200E85AE5 /* Settings.swift in Sources */,
 				B4C8AC0E2B7F6CD000E85AE5 /* RecordingListView.swift in Sources */,
@@ -177,6 +187,18 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		B4C8AC1F2B7FA52B00E85AE5 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B4C8AC1E2B7FA52B00E85AE5 /* de */,
+				B4C8AC202B7FA53F00E85AE5 /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		B487A3082B40718D00106B1D /* Debug */ = {

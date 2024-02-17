@@ -15,14 +15,18 @@ struct dejaReveApp: App {
             Dream.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
+        
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
-
+    
+    init(){
+        configureGlobalAppearances()
+    }
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
@@ -30,3 +34,10 @@ struct dejaReveApp: App {
         .modelContainer(sharedModelContainer)
     }
 }
+
+private func configureGlobalAppearances() {
+    UILabel.appearance(whenContainedInInstancesOf: [UIDatePicker.self]).textColor = .white
+    UILabel.appearance(whenContainedInInstancesOf: [UIPickerView.self]).textColor = .white
+    
+}
+

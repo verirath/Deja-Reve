@@ -171,7 +171,6 @@ struct ContentView: View {
                           self.isUnlocked = true
                       } else {
                           // Handle authentication failure
-                          // For example, show an error message to the user or log the error.
                           print("Authentication failed: \(String(describing: authenticationError))")
                       }
                   }

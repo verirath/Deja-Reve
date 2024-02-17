@@ -26,10 +26,17 @@ struct AddDream: View {
     let onSaveDream: (Dream) -> Void
     
     var body: some View {
-        TabView{
-            NavigationView{
+        ZStack{
+            
+            Image("Stars")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
+                .opacity(/*@START_MENU_TOKEN@*/0.8/*@END_MENU_TOKEN@*/)
+            
+            VStack{
                 
-                Form {
+                ScrollView {
                     
                     HStack {
                         Section{
@@ -45,6 +52,7 @@ struct AddDream: View {
                                 .tint(.purple)
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
+                            
                             
                         }
                     }.listRowBackground(Color.clear)
@@ -76,7 +84,7 @@ struct AddDream: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
-                
+                    
                     
                     VStack (alignment: .leading) {
                         Section{
@@ -90,7 +98,8 @@ struct AddDream: View {
                                     y: 2)
                             
                             
-                            TextField("Description", text: $descr)
+                            TextField("Description", text: $descr, axis: .vertical)
+                                .lineLimit(1...40)
                                 .modifier(TextFieldCameraButton(text: $descr, action: {
                                     showDocumentCamera = true
                                 }))
@@ -138,54 +147,53 @@ struct AddDream: View {
                                         if vm.isRecording == true {
                                             vm.stopRecording()
                                         } else {
-                                            vm.startRecording()
+                                            vm.startRecording(dreamTitle: title)
                                             
                                         }
                                     }
-                                
-                                VStack{
-                                    ForEach(vm.recordingsList, id: \.createdAt) { recording in
-                                        VStack{
-                                            HStack{
-                                                Button(action: {
-                                                    if recording.isPlaying == true {
-                                                        vm.stopPlaying(url: recording.fileURL)
-                                                    }else{
-                                                        vm.startPlaying(url: recording.fileURL)
-                                                    }
-                                                }) {
-                                                    Image(systemName: recording.isPlaying ? "stop.fill" : "play.fill")
-                                                        .foregroundColor(.white)
-                                                        .font(.system(size:20))
+                            }
+                            
+                            VStack{
+                                ForEach(vm.recordingsList, id: \.createdAt) { recording in
+                                    VStack{
+                                        HStack{
+                                            Button(action: {
+                                                if recording.isPlaying == true {
+                                                    vm.stopPlaying(url: recording.fileURL)
+                                                }else{
+                                                    vm.startPlaying(url: recording.fileURL)
                                                 }
-                                                Text("\(recording.fileURL.lastPathComponent)")
-                                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                            }) {
+                                                Image(systemName: recording.isPlaying ? "stop.fill" : "play.fill")
                                                     .foregroundColor(.white)
-                                                    .shadow(
-                                                        color: Color.primary.opacity(0.3),
-                                                        radius: 3,
-                                                        x: 0,
-                                                        y: 2)
-                                                
-                                                Button(action: {
-                                                    vm.deleteRecording(url:recording.fileURL)
-                                                }) {
-                                                    Image(systemName:"delete.left")
-                                                        .foregroundColor(.red)
-                                                        .font(.system(size:20))
-                                                }
-                                                
-                                            }.padding()
-                                        }
-                                        .listRowBackground(Color.clear)
-                                        .background(.ultraThinMaterial)
-                                        .mask {
-                                            RoundedRectangle(cornerRadius: 20)
-                                        }
+                                                    .font(.system(size:20))
+                                            }
+                                            Text("\(recording.fileURL.lastPathComponent)")
+                                                .font(.system(size: 15, weight: .bold, design: .rounded))
+                                                .foregroundColor(.white)
+                                                .shadow(
+                                                    color: Color.primary.opacity(0.3),
+                                                    radius: 3,
+                                                    x: 0,
+                                                    y: 2)
+                                            
+                                            Button(action: {
+                                                vm.deleteRecording(url:recording.fileURL)
+                                            }) {
+                                                Image(systemName:"delete.left")
+                                                    .foregroundColor(.red)
+                                                    .font(.system(size:20))
+                                            }
+                                            
+                                        }.padding()
+                                    }
+                                    .listRowBackground(Color.clear)
+                                    .background(.ultraThinMaterial)
+                                    .mask {
+                                        RoundedRectangle(cornerRadius: 20)
                                     }
                                 }
                             }
-                            
                         }
                     }.listRowBackground(Color.clear)
                         .padding()
@@ -210,8 +218,10 @@ struct AddDream: View {
                                     
                                 }
                             }
+                            .pickerStyle(.wheel)
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
+                            
                             
                         }
                     }.listRowBackground(Color.clear)
@@ -264,16 +274,6 @@ struct AddDream: View {
                     }
                 }
                 
-                .background{
-                    Image("Stars")
-                        .resizable()
-                        .scaledToFill()
-                        .ignoresSafeArea()
-                        .opacity(/*@START_MENU_TOKEN@*/0.8/*@END_MENU_TOKEN@*/)
-                }
-                .scrollContentBackground(.hidden)
-                .background(ignoresSafeAreaEdges: .all)
-                //            .navigationTitle("New Dream")
                 .toolbar {
                     ToolbarItem(placement: .principal) {
                         HStack{
@@ -340,7 +340,7 @@ struct AddDream: View {
             }
         }
         
-        func startRecording() {
+        func startRecording(dreamTitle: String) {
             
             let recordingSession = AVAudioSession.sharedInstance()
             do {
@@ -351,7 +351,7 @@ struct AddDream: View {
             }
             
             let path = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            let fileName = path.appendingPathComponent("Test.m4a")
+            let fileName = path.appendingPathComponent("\(dreamTitle).m4a")
             
             
             

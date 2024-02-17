@@ -1,26 +1,90 @@
-//
-//  Settings.swift
-//  dejaReve
-//
-//  Created by Verena Rath on 16.02.24.
-//
-
 import SwiftUI
 import LocalAuthentication
 
 struct Settings: View {
-            @ObservedObject var userPreferences = UserPreferences()
+    @Environment(\.openURL) var openURL
+    @ObservedObject var userPreferences = UserPreferences()
+    
+    var body: some View {
+        NavigationView {
+            ZStack { // Base layer for background
+                Image("Stars")
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+                    .opacity(0.8)
                 
-                var body: some View {
-                   
-                        Form {
-                            Toggle(isOn: $userPreferences.isFaceIDEnabled) {
-                                Text("Enable Face ID")
-                            }
-                        }.navigationBarTitle("Settings")
+                // Main content layer on top of the background
+                VStack(alignment: .leading, spacing: 20) {
+                    Toggle(isOn: $userPreferences.isFaceIDEnabled) {
+                        Text("Enable Login with Face ID")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                    }
+                    .toggleStyle(SwitchToggleStyle(tint: .purple))
+                    .padding()
+                    
+                    Spacer() // Pushes all content to the top
+                    
+                    Button("Contact me! :)") {
+                        let email = "verenarath@edu.aau.at"
+                        let subject = "Question,Ideas,..."
+                        let body = ""
+                        if let url = URL(string: "mailto:\(email)?subject=\(subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")&body=\(body.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
+                            openURL(url)
+                        }
+                    }
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(
+                        color: Color.primary.opacity(0.3),
+                        radius: 3,
+                        x: 0,
+                        y: 2)
+                    .listRowBackground(Color.clear)
+                    .padding()
+                    .background(.ultraThinMaterial)
+                    .mask {
+                        RoundedRectangle(cornerRadius: 20)
+                    }
+                    .frame(maxWidth: .infinity)
+                    Spacer()
+                    .padding()
                 }
+                .padding(.top, 1) // Adjust this value to match your design preferences
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack{
+                        Text("Settings")
+                            .font(.system(size: 35, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .padding(.top)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        Image(systemName: "moon.stars.fill")
+                            .foregroundColor(.white)
+                        Spacer()
+                        
+                    }
+                }
+            }
+        }
+    }
 }
 
-#Preview {
-    Settings()
+// Preview structure
+struct Settings_Previews: PreviewProvider {
+    static var previews: some View {
+        Settings()
+    }
 }
