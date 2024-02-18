@@ -20,7 +20,7 @@ struct DetailView: View {
                         .resizable()
                         .aspectRatio(contentMode: .fill)
                         .edgesIgnoringSafeArea(.all)
-                        .opacity(0.7)
+                        .opacity(0.8)
                 }
                 ScrollView(.vertical, showsIndicators: false) {
                     if (editing) {
@@ -116,7 +116,7 @@ struct DetailView: View {
                                             y: 2)
                                     Picker("",selection: $dream.mood ) {
                                         ForEach(Mood.allCases) { mood in
-                                            Text(mood.localized)
+                                            Text(mood.localized )
                                             
                                         }
                                     }
