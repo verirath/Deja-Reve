@@ -55,7 +55,7 @@ struct AddDream: View {
                         }
                         .padding(.top, 20)
                         .padding(.bottom, 10)
-                        .padding(.leading, 50)
+                        .padding(.leading, 30)
                         .padding(.trailing, 50)
                     
                     
@@ -82,61 +82,83 @@ struct AddDream: View {
                         }
                         .padding(.top, 20)
                         .padding(.bottom, 10)
-                        .padding(.leading, 50)
+                        .padding(.leading, 30)
                         .padding(.trailing, 50)
                     
-                    VStack (alignment: .leading) {
-                        Section{
-                            Text("What was your dream about?")
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                                .shadow(
-                                    color: Color.primary.opacity(0.3),
-                                    radius: 3,
-                                    x: 0,
-                                    y: 2)
-                            
-                            
-                            TextField("Description", text: $descr, axis: .vertical)
-                                .lineLimit(1...40)
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                            
-                            HStack{
-                                Button(action: {
-                                    do {
-                                        try speechRecognitionManager.startListening()
-                                    } catch {
-                                        print("Failed to start listening")
-                                    }
-                                }) {
-                                    Image(systemName: "mic.fill")
-                                        .padding()
-                                }
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                                
-                                Button(action: {
-                                    showDocumentCamera = true
-                                }) {
-                                    Image(systemName: "camera.fill")
-                                        .padding()
-                                }
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
+                        VStack {
+                                   TextField("Description", text: $descr, axis: .vertical)
+                                       .onChange(of: speechRecognitionManager.transcribedText) { newValue in
+                                           descr = newValue
+                                       }
+                                   Button("Start Transcription") {
+                                       speechRecognitionManager.startTranscription()
+                                   }
+                                   Button("Stop Transcription") {
+                                       speechRecognitionManager.stopTranscription()
+                                   }
+                               }.listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
                             }
-                            
-                        }
-                    }.listRowBackground(Color.clear)
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .mask {
-                            RoundedRectangle(cornerRadius: 20)
-                        }
-                        .padding(.top, 20)
-                        .padding(.bottom, 10)
-                        .padding(.leading, 50)
-                        .padding(.trailing, 50)
+                            .padding(.top, 20)
+                            .padding(.bottom, 10)
+                            .padding(.leading, 30)
+                            .padding(.trailing, 50)
+                        
+//                    VStack (alignment: .leading) {
+//                        Section{
+//                            Text("What was your dream about?")
+//                                .font(.system(size: 15, weight: .bold, design: .rounded))
+//                                .foregroundColor(.white)
+//                                .shadow(
+//                                    color: Color.primary.opacity(0.3),
+//                                    radius: 3,
+//                                    x: 0,
+//                                    y: 2)
+//                            
+//                            
+//                            TextField("Description", text: $descr, axis: .vertical)
+//                                .lineLimit(1...40)
+//                                .font(.system(size: 15, weight: .bold, design: .rounded))
+//                                .foregroundColor(.white)
+//                            
+//                            HStack{
+//                                Button(action: {
+//                                    do {
+//                                        try speechRecognitionManager.startListening()
+//                                    } catch {
+//                                        print("Failed to start listening")
+//                                    }
+//                                }) {
+//                                    Image(systemName: "mic.fill")
+//                                        .padding()
+//                                }
+//                                .font(.system(size: 15, weight: .bold, design: .rounded))
+//                                .foregroundColor(.white)
+//                                
+//                                Button(action: {
+//                                    showDocumentCamera = true
+//                                }) {
+//                                    Image(systemName: "camera.fill")
+//                                        .padding()
+//                                }
+//                                .font(.system(size: 15, weight: .bold, design: .rounded))
+//                                .foregroundColor(.white)
+//                            }
+//                            
+//                        }
+//                    }.listRowBackground(Color.clear)
+//                        .padding()
+//                        .background(.ultraThinMaterial)
+//                        .mask {
+//                            RoundedRectangle(cornerRadius: 20)
+//                        }
+//                        .padding(.top, 20)
+//                        .padding(.bottom, 10)
+//                        .padding(.leading, 30)
+//                        .padding(.trailing, 50)
                     
                     VStack (alignment: .leading){
                         Section{
@@ -165,7 +187,7 @@ struct AddDream: View {
                         }
                         .padding(.top, 20)
                         .padding(.bottom, 10)
-                        .padding(.leading, 50)
+                        .padding(.leading, 30)
                         .padding(.trailing, 50)
                     
                     
@@ -202,7 +224,7 @@ struct AddDream: View {
                 }
                 .padding(.top, 20)
                 .padding(.bottom, 10)
-                .padding(.leading, 50)
+                .padding(.leading, 30)
                 .padding(.trailing, 50)
                     
                     
