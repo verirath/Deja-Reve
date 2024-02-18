@@ -155,9 +155,7 @@ struct ContentView: View {
         let isFaceIDEnabled = UserDefaults.standard.bool(forKey: "isFaceIDEnabled")
         
         guard isFaceIDEnabled else {
-            // If Face ID is not enabled, consider the item unlocked or handle as needed.
-            // This could mean skipping Face ID authentication or falling back to a password.
-            isUnlocked = true
+          isUnlocked = true
             return
         }
         

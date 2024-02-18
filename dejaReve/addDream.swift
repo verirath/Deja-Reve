@@ -250,7 +250,7 @@ struct AddDream: View {
                         }
                     }
                 }
-            }.frame(width: .infinity)
+            }
         }
         
     }

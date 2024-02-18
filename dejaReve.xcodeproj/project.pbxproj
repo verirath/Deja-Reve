@@ -80,11 +80,11 @@
 				B487A3012B40718C00106B1D /* Dream.swift */,
 				B4C8AC172B7F971200E85AE5 /* Settings.swift */,
 				B4C8AC192B7F98C100E85AE5 /* UserDefaults.swift */,
+				B4803B7F2B80E50C007F63FF /* SpeechRecognitionManager.swift */,
 				B4C8AC1F2B7FA52B00E85AE5 /* Localizable.strings */,
 				B487A3032B40718D00106B1D /* Assets.xcassets */,
 				B487A3052B40718D00106B1D /* Preview Content */,
 				B4C8AC212B7FAEC100E85AE5 /* BACKUP.swift */,
-				B4803B7F2B80E50C007F63FF /* SpeechRecognitionManager.swift */,
 			);
 			path = dejaReve;
 			sourceTree = "<group>";

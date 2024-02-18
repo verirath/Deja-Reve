@@ -225,13 +225,13 @@ struct DetailView: View {
                                             radius: 3,
                                             x: 0,
                                             y: 2)
-                                    TextField("Description", text:$dream.descr, axis: .vertical)
-                                        .lineLimit(1...40)
-                                        .frame(minWidth: 200, maxWidth: 300, minHeight: 20, maxHeight: 100)
-                                        .disabled(true)
-                                        .scrollContentBackground(.hidden)
-                                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                                        .foregroundColor(.white)
+                                    ScrollView(.vertical, showsIndicators: true) {
+                                                Text(dream.descr)
+                                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                                    .foregroundColor(.white)
+                                                    .frame(minWidth: 200, maxWidth: 300, alignment: .leading)
+                                                    .padding()
+                                            }
                                     
                                 }
                                 
