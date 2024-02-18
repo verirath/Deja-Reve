@@ -28,7 +28,7 @@ struct DetailView: View {
                             
                             VStack(alignment: .leading) {
                                 Section{
-                                    Text("Edit the title of the dream")
+                                    Text(LocalizedStringKey("detailViewEditTitle"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(
@@ -36,7 +36,7 @@ struct DetailView: View {
                                             radius: 3,
                                             x: 0,
                                             y: 2)
-                                    TextField("Title", text: $dream.title)
+                                    TextField(LocalizedStringKey("titlePlaceholder"), text: $dream.title)
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                     
@@ -54,7 +54,7 @@ struct DetailView: View {
                             
                             HStack {
                                 Section{
-                                    Text("Change the date of your dream")
+                                    Text(LocalizedStringKey("detailViewEditDate"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(
@@ -81,7 +81,7 @@ struct DetailView: View {
                             
                             VStack(alignment: .leading) {
                                 Section{
-                                    Text("Change the description of your dream")
+                                    Text(LocalizedStringKey("detailViewEditDescription"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(
@@ -90,7 +90,7 @@ struct DetailView: View {
                                             x: 0,
                                             y: 2)
                                     
-                                    TextField("Description", text: $dream.descr, axis: .vertical)
+                                    TextField(LocalizedStringKey("descriptionPlaceholder"), text: $dream.descr, axis: .vertical)
                                 }  .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                             }.listRowBackground(Color.clear)
@@ -106,7 +106,7 @@ struct DetailView: View {
                             
                             VStack (alignment: .leading){
                                 Section{
-                                    Text("Which mood did your dream have?")
+                                    Text(LocalizedStringKey("detailViewEditMood"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(
@@ -116,7 +116,7 @@ struct DetailView: View {
                                             y: 2)
                                     Picker("",selection: $dream.mood ) {
                                         ForEach(Mood.allCases) { mood in
-                                            Text(mood.rawValue.capitalized)
+                                            Text(mood.localized)
                                             
                                         }
                                     }
@@ -168,7 +168,7 @@ struct DetailView: View {
                             
                             VStack{
                                 Section{
-                                    Text("The date of the dream was the")
+                                    Text(LocalizedStringKey("detailViewShowDate"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(
@@ -192,7 +192,7 @@ struct DetailView: View {
                             
                             VStack{
                                 Section{
-                                    Text("The mood of your dream was")
+                                    Text(LocalizedStringKey("detailViewShowMood"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(
@@ -201,7 +201,7 @@ struct DetailView: View {
                                             x: 0,
                                             y: 2)
                                     
-                                    Text(dream.mood.rawValue)
+                                    Text(dream.mood.localized)
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                     
@@ -217,7 +217,7 @@ struct DetailView: View {
                             
                             VStack{
                                 Section{
-                                    Text("This was the content of your dream")
+                                    Text(LocalizedStringKey("detailViewShowDescription"))
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                         .shadow(

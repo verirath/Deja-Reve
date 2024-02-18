@@ -5,3 +5,33 @@
   Created by Verena Rath on 16.02.24.
   
 */
+
+"welcome_message" = "Your dreams are sleeping right now!";
+"headline_main" = "My Dreams";
+"unlock_message" = "Please unlock with Face ID";
+"settings" = "Settings";
+"addDreamTitle" = "How do you want to name your dream?";
+"titlePlaceholder" = "Title";
+"addDreamDate" = "When was your dream?";
+"addDreamDescription" = "What was your Dream about?";
+"descriptionPlaceholder" = "Description";
+"addDreamMood" = "Which mood did your dream have?";
+"addDreamButton" = "Add your Dream";
+"headlineAddDream" = "New Dream";
+"detailViewEditTitle" = "Edit the title of the dream";
+"detailViewEditDate" = "Change the date of your dream";
+"detailViewEditDescription" = "Change the description of your dream";
+"detailViewEditMood" = "Change the mood of your dream";
+"detailViewShowDate" = "The date of the dream was the";
+"detailViewShowMood" = "The mood of your dream was";
+"detailViewShowDescription" = "This was the content of your dream";
+"settingsFaceId" = "Enable Login with Face ID";
+"settingsContactButton" = "Contact me! :)";
+"Sad" = "Sad";
+"Happy" = "Happy";
+"Neutral" = "Neutral";
+"Nightmare" = "Nightmare";
+"Funny" = "Funny";
+
+
+

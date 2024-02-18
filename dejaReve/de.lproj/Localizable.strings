@@ -5,3 +5,29 @@
   Created by Verena Rath on 16.02.24.
   
 */
+"welcome_message" = "Deine Träume schlafen gerade!";
+"headline_main" = "Meine Träume";
+"unlock_message" = "Bitte mit Face ID entsperren";
+"settings" = "Einstellungen";
+"addDreamTitle" = "Wie möchtest du deinen Traum nennen?";
+"titlePlaceholder" = "Titel";
+"addDreamDate" = "Wann war dein Traum?";
+"addDreamDescription" = "Worum ging es in deinem Traum?";
+"descriptionPlaceholder" = "Beschreibung";
+"addDreamMood" = "Welche Stimmung hatte dein Traum?";
+"addDreamButton" = "Traum hinzufügen";
+"headlineAddDream" = "Neuer Traum";
+"detailViewEditTitle" = "Bearbeite den Titel des Traums";
+"detailViewEditDate" = "Ändere das Datum des Traums";
+"detailViewEditDescription" = "Änder die Beschreibung des Traums";
+"detailViewEditMood" = "Änder die Stimmung des Traums";
+"detailViewShowDate" = "Das Datum des Traums war der";
+"detailViewShowMood" = "Die Stimmung deines Traums war";
+"detailViewShowDescription" = "Das war der Inhalt deines Traums";
+"settingsFaceId" = "Anmeldung mit Face ID aktivieren";
+"settingsContactButton" = "Kontaktiere mich! :)";
+"Sad" = "Traurig";
+"Happy" = "Glücklich";
+"Neutral" = "Neutral";
+"Nightmare" = "Alptraum";
+"Funny" = "Lustig";

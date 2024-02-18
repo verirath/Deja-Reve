@@ -32,7 +32,7 @@ struct ContentView: View {
                 
                 VStack{
                     Spacer()
-                    Text("Your dreams are sleeping right now!")
+                    Text(LocalizedStringKey("welcome_message"))
                         .multilineTextAlignment(.center)
                         .font(.system(size: 35, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
@@ -57,7 +57,7 @@ struct ContentView: View {
                         authenticate()
                     }
                 label: {
-                    Text("Please unlock with Face ID")
+                    Text(LocalizedStringKey("unlock_message"))
                         .font(.system(size: 15, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                     
@@ -98,7 +98,7 @@ struct ContentView: View {
                     .toolbar {
                         ToolbarItem(placement: .principal) {
                             HStack{
-                                Text("My Dreams")
+                                Text(LocalizedStringKey("headline_main"))
                                     .font(.system(size: 35, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                     .padding(.top)
@@ -116,7 +116,7 @@ struct ContentView: View {
                         ToolbarItem(placement: .bottomBar){
                             HStack {
                                 NavigationLink(destination: Settings()) {
-                                    Text("Settings")
+                                    Text(LocalizedStringKey("settings"))
                                         .foregroundColor(.white)
                                         .padding()
                                         .cornerRadius(10)

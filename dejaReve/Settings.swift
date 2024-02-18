@@ -20,7 +20,7 @@ struct Settings: View {
                 
                 VStack(alignment: .leading, spacing: 20) {
                     Toggle(isOn: $userPreferences.isFaceIDEnabled) {
-                        Text("Enable Login with Face ID")
+                        Text(LocalizedStringKey("settingsFaceId"))
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                             .shadow(
@@ -34,7 +34,7 @@ struct Settings: View {
                     
                     Spacer()
                     
-                    Button("Contact me! :)") {
+                    Button(LocalizedStringKey("settingsContactButton")) {
                         let email = "verenarath@edu.aau.at"
                         let subject = "Question,Ideas,..."
                         let body = ""
@@ -66,7 +66,7 @@ struct Settings: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     HStack{
-                        Text("Settings")
+                        Text(LocalizedStringKey("settings"))
                             .font(.system(size: 35, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                             .padding(.top)

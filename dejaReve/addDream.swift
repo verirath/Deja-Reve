@@ -33,7 +33,7 @@ struct AddDream: View {
                     
                         VStack(alignment: .leading) {
                             Section{
-                                Text("How do you want to name your dream?")
+                                Text(LocalizedStringKey("addDreamTitle"))
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                     .shadow(
@@ -41,7 +41,7 @@ struct AddDream: View {
                                         radius: 3,
                                         x: 0,
                                         y: 2)
-                                TextField("Title", text: $title)
+                                TextField(LocalizedStringKey("titlePlaceholder"), text: $title)
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                 
@@ -59,7 +59,7 @@ struct AddDream: View {
                         
                     HStack {
                         Section{
-                            Text("When was your dream?")
+                            Text(LocalizedStringKey("addDreamDate"))
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
                                 .shadow(
@@ -88,7 +88,7 @@ struct AddDream: View {
                     
                         VStack(alignment: .leading) {
                             Section{
-                                Text("What was your Dream about?")
+                                Text(LocalizedStringKey("addDreamDescription"))
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                     .shadow(
@@ -97,7 +97,7 @@ struct AddDream: View {
                                         x: 0,
                                         y: 2)
                                 
-                            TextField("Description", text: $descr, axis: .vertical)
+                            TextField(LocalizedStringKey("descriptionPlaceholder"), text: $descr, axis: .vertical)
                                 .onChange(of: speechRecognitionManager.transcribedText) { newValue in
                                     descr = newValue
                                 }
@@ -150,7 +150,7 @@ struct AddDream: View {
                      
                     VStack (alignment: .leading){
                         Section{
-                            Text("Which mood did your dream have?")
+                            Text(LocalizedStringKey("addDreamMood"))
                                 .font(.system(size: 15, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
                                 .shadow(
@@ -158,9 +158,9 @@ struct AddDream: View {
                                     radius: 3,
                                     x: 0,
                                     y: 2)
-                            Picker("",selection: $mood ) {
+                            Picker("",selection: $mood) {
                                 ForEach(Mood.allCases) { mood in
-                                    Text(mood.rawValue.capitalized)
+                                    Text(mood.localized)
                                     
                                 }
                             }
@@ -193,7 +193,7 @@ struct AddDream: View {
                                 radius: 3,
                                 x: 0,
                                 y: 2)
-                        Text("Add your Dream")
+                        Text(LocalizedStringKey("addDreamButton"))
                             .font(.system(size: 15, weight: .bold, design: .rounded))
                             .foregroundColor(.white)
                             .shadow(
@@ -229,7 +229,7 @@ struct AddDream: View {
                 .toolbar {
                     ToolbarItem(placement: .principal) {
                         HStack{
-                            Text("New Dream")
+                            Text(LocalizedStringKey("headlineAddDream"))
                                 .font(.system(size: 35, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
                                 .padding(.top)

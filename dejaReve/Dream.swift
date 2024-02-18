@@ -15,6 +15,10 @@ enum Mood: String, Codable, CaseIterable, Identifiable {
     case Nightmare
     case Funny
     var id: Self { self }
+    
+    var localized: String {
+            NSLocalizedString(self.rawValue, comment: "")
+        }
 }
 
 
