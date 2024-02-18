@@ -18,14 +18,15 @@ struct AddDream: View {
     @StateObject private var speechRecognitionManager = SpeechRecognitionManager()
     
     var body: some View {
-        GeometryReader{ geometry in
         ZStack{
-            
-            Image("Stars")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-                .opacity(/*@START_MENU_TOKEN@*/0.8/*@END_MENU_TOKEN@*/)
+            GeometryReader{ geometry in
+                
+                Image("Stars")
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .edgesIgnoringSafeArea(.all)
+                    .opacity(0.8)
+            }
             
             ScrollView(.vertical, showsIndicators: true){
                     VStack(spacing: 20){
@@ -214,7 +215,6 @@ struct AddDream: View {
                 .padding(.leading, 30)
                 .padding(.trailing, 50)
                     
-                    
                 }
                 .sheet(isPresented: $showDocumentCamera) {
                     DocumentCameraView { scan in
@@ -250,10 +250,9 @@ struct AddDream: View {
                         }
                     }
                 }
-            }
+            }.frame(width: .infinity)
         }
         
-        }
     }
     
     private func addItem(_ dream: Dream) {
