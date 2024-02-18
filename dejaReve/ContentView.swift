@@ -117,7 +117,7 @@ struct ContentView: View {
                                NavigationLink(destination: Settings()) {
                                    Image(systemName: "gear")
                                        .foregroundColor(.white)
-                                       .font(.system(size: 25))
+                                       .font(.system(size: 20))
                                        .padding(.top)
                                }
                                 NavigationLink(destination: AddDream()) {
