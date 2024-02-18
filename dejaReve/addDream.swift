@@ -18,6 +18,7 @@ struct AddDream: View {
     @StateObject private var speechRecognitionManager = SpeechRecognitionManager()
     
     var body: some View {
+        
         ZStack{
             GeometryReader{ geometry in
                 

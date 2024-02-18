@@ -44,6 +44,5 @@ private func configureGlobalAppearances() {
     UINavigationBar.appearance().setBackgroundImage(backgroundImage, for: .default)
     UINavigationBar.appearance().shadowImage = UIImage()
     UINavigationBar.appearance().isTranslucent = true
-    
 }
 

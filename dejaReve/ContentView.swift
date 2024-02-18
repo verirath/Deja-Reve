@@ -99,7 +99,7 @@ struct ContentView: View {
                         ToolbarItem(placement: .principal) {
                             HStack{
                                 Text(LocalizedStringKey("headline_main"))
-                                    .font(.system(size: 35, weight: .bold, design: .rounded))
+                                    .font(.system(size: 30, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                     .padding(.top)
                                     .shadow(

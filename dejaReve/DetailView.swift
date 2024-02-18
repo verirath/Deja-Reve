@@ -259,8 +259,12 @@ struct DetailView: View {
                 }, label: {
                     if editing {
                         Image(systemName: "checkmark")
+                            .foregroundColor(.white)
+                            .font(.system(size: 20))
                     } else {
                         Image(systemName: "pencil")
+                            .foregroundColor(.white)
+                            .font(.system(size: 20))
                     }
                     
                 })
