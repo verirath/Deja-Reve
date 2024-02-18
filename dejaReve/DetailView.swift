@@ -14,18 +14,18 @@ struct DetailView: View {
     @State var editing = false
     
     var body: some View {
-        
-        NavigationView{
+       
             ZStack{
-                Image("Stars")
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-                    .opacity(0.8)
-                    .edgesIgnoringSafeArea(.all)
-                
-                if (editing) {
-                    ScrollView {
+                GeometryReader {geometry in
+                    Image("Stars")
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .edgesIgnoringSafeArea(.all)
+                        .opacity(0.7)
+                }
+                ScrollView(.vertical, showsIndicators: false) {
+                    if (editing) {
+                        
                         VStack(spacing: 40) {
                             VStack {
                                 Text("Edit the title of the dream")
@@ -106,116 +106,117 @@ struct DetailView: View {
                                 .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
                             
                             
-                        }
-                        .padding()
+                        }.frame(minWidth: 0, maxWidth: .infinity)
+                            .padding()
                     }
-                }else {
-                    
-                    VStack (spacing: 40){
-                        HStack{
-                            Text(dream.title)
-                                .font(.system(size: 25, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                                .shadow(
-                                    color: Color.primary.opacity(0.3),
-                                    radius: 3,
-                                    x: 0,
-                                    y: 2)
-                            Image(systemName: "moon.stars.fill")
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                                .padding(.top)
-                                .shadow(
-                                    color: Color.primary.opacity(0.3),
-                                    radius: 3,
-                                    x: 0,
-                                    y: 2)
-                        }
+                    else {
                         
-                        VStack{
-                            Section{
-                                Text("The date of the dream was the")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                        VStack (spacing: 40){
+                            HStack{
+                                Text(dream.title)
+                                    .font(.system(size: 25, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                     .shadow(
                                         color: Color.primary.opacity(0.3),
                                         radius: 3,
                                         x: 0,
                                         y: 2)
-                                
-                                Text(dream.timestamp, style: .date)
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                Image(systemName: "moon.stars.fill")
+                                    .font(.system(size: 20, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
-                                
+                                    .padding(.top)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
                             }
-                        }
-                        .listRowBackground(Color.clear)
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .mask {
-                            RoundedRectangle(cornerRadius: 20)
-                        }
-                        
-                        VStack{
-                            Section{
-                                Text("The mood of your dream was")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .shadow(
-                                        color: Color.primary.opacity(0.3),
-                                        radius: 3,
-                                        x: 0,
-                                        y: 2)
-                                
-                                Text(dream.mood.rawValue)
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                
-                                
+                            
+                            VStack{
+                                Section{
+                                    Text("The date of the dream was the")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    
+                                    Text(dream.timestamp, style: .date)
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                    
+                                }
                             }
-                        }
-                        .listRowBackground(Color.clear)
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .mask {
-                            RoundedRectangle(cornerRadius: 20)
-                        }
-                        
-                        VStack{
-                            Section{
-                                Text("This was the content of your dream")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .shadow(
-                                        color: Color.primary.opacity(0.3),
-                                        radius: 3,
-                                        x: 0,
-                                        y: 2)
-                                TextField("Description", text:$dream.descr, axis: .vertical)
-                                    .lineLimit(1...40)
-                                    .frame(minWidth: 200, maxWidth: 300, minHeight: 20, maxHeight: 100)
-                                    .disabled(true)
-                                    .scrollContentBackground(.hidden)
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
+                            .listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
+                            
+                            VStack{
+                                Section{
+                                    Text("The mood of your dream was")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    
+                                    Text(dream.mood.rawValue)
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                    
+                                    
+                                }
+                            }
+                            .listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
+                            
+                            VStack{
+                                Section{
+                                    Text("This was the content of your dream")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    TextField("Description", text:$dream.descr, axis: .vertical)
+                                        .lineLimit(1...40)
+                                        .frame(minWidth: 200, maxWidth: 300, minHeight: 20, maxHeight: 100)
+                                        .disabled(true)
+                                        .scrollContentBackground(.hidden)
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                    
+                                }
                                 
                             }
                             
+                            .listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
+                            
+                            
                         }
-                        
-                        .listRowBackground(Color.clear)
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .mask {
-                            RoundedRectangle(cornerRadius: 20)
-                        }
-                    
-                        
                     }
                 }
                 
             }
-        }
+        
         
         .toolbar{
             ToolbarItem{
