@@ -121,22 +121,12 @@ struct ContentView: View {
                                         .foregroundColor(.white)
                                     .font(.system(size: 15))
                                           }
-                                NavigationLink(destination: ContentView()) {
-                                             Text("Main")
-                                                 .foregroundColor(.white)
-                                                 .padding()
-                                                 .cornerRadius(10)
-                                    Image(systemName: "house")
-                                        .foregroundColor(.white)
-                                    .font(.system(size: 15))
-                                         }
                             }.listRowBackground(Color.clear)
                                 .background(.ultraThinMaterial)
                                 .mask {
                                     RoundedRectangle(cornerRadius: 20)
                                 }
                         }
-                
                         ToolbarItem{
                             NavigationLink(destination: AddDream()) {
                                 Image(systemName: "plus")

@@ -29,6 +29,32 @@ struct AddDream: View {
             
             ScrollView(.vertical, showsIndicators: true){
                     VStack(spacing: 20){
+                    
+                        VStack(alignment: .leading) {
+                            Section{
+                                Text("How do you want to name your dream?")
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                TextField("Title", text: $title)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                
+                            }
+                        }.listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
+                            .padding(.top, 20)
+                            .padding(.bottom, 10)
+                            .padding(.leading, 30)
+                            .padding(.trailing, 50)
                         
                     HStack {
                         Section{
@@ -57,33 +83,7 @@ struct AddDream: View {
                         .padding(.bottom, 10)
                         .padding(.leading, 30)
                         .padding(.trailing, 50)
-                    
-                    
-                    VStack(alignment: .leading) {
-                        Section{
-                            Text("How do you want to name your dream?")
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                                .shadow(
-                                    color: Color.primary.opacity(0.3),
-                                    radius: 3,
-                                    x: 0,
-                                    y: 2)
-                            TextField("Title", text: $title)
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                            
-                        }
-                    }.listRowBackground(Color.clear)
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .mask {
-                            RoundedRectangle(cornerRadius: 20)
-                        }
-                        .padding(.top, 20)
-                        .padding(.bottom, 10)
-                        .padding(.leading, 30)
-                        .padding(.trailing, 50)
+             
                     
                         VStack(alignment: .leading) {
                             Section{
@@ -225,7 +225,7 @@ struct AddDream: View {
                         }
                     }
                 }
-                
+                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .principal) {
                         HStack{
@@ -250,8 +250,6 @@ struct AddDream: View {
                         }
                     }
                 }
-                
-                .navigationBarTitleDisplayMode(.inline)
             }
         }
         

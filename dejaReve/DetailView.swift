@@ -16,7 +16,7 @@ struct DetailView: View {
     var body: some View {
         
         NavigationView{
-           ZStack{
+            ZStack{
                 Image("Stars")
                     .resizable()
                     .scaledToFill()
@@ -24,9 +24,9 @@ struct DetailView: View {
                     .opacity(0.8)
                     .edgesIgnoringSafeArea(.all)
                 
-                if (!editing) {
+                if (editing) {
                     ScrollView {
-                        VStack(spacing: 20) {
+                        VStack(spacing: 40) {
                             VStack {
                                 Text("Edit the title of the dream")
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -36,14 +36,14 @@ struct DetailView: View {
                                 TextField("Title", text: $dream.title)
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
-                    
+                                
                             }  .listRowBackground(Color.clear)
                                 .padding()
                                 .background(.ultraThinMaterial)
                                 .mask {
                                     RoundedRectangle(cornerRadius: 20)
                                 }
-                                .frame(maxWidth: 300, maxHeight: 150)
+                                .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
                             
                             HStack {
                                 Text("Edit the date of the dream")
@@ -56,15 +56,15 @@ struct DetailView: View {
                                     .tint(.purple)
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
-                                    
+                                
                             }  .listRowBackground(Color.clear)
                                 .padding()
                                 .background(.ultraThinMaterial)
                                 .mask {
                                     RoundedRectangle(cornerRadius: 20)
                                 }
-                                .frame(maxWidth: 300, maxHeight: 150)
-                                
+                                .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
+                            
                             
                             VStack {
                                 Text("Change the description of the dream")
@@ -76,8 +76,8 @@ struct DetailView: View {
                                     .lineLimit(1...40)
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
-                                    .frame(maxWidth: 300, maxHeight: 150)
-                          
+                                    .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
+                                
                             }.listRowBackground(Color.clear)
                                 .padding()
                                 .background(.ultraThinMaterial)
@@ -103,7 +103,7 @@ struct DetailView: View {
                                 .mask {
                                     RoundedRectangle(cornerRadius: 20)
                                 }
-                                .frame(minWidth: 200, maxWidth: 300, minHeight: 100,maxHeight: 150)
+                                .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
                             
                             
                         }
@@ -114,7 +114,7 @@ struct DetailView: View {
                     VStack (spacing: 40){
                         HStack{
                             Text(dream.title)
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
+                                .font(.system(size: 25, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
                                 .shadow(
                                     color: Color.primary.opacity(0.3),
@@ -123,7 +123,7 @@ struct DetailView: View {
                                     y: 2)
                             Image(systemName: "moon.stars.fill")
                                 .font(.system(size: 20, weight: .bold, design: .rounded))
-                                .foregroundColor(.pink)
+                                .foregroundColor(.white)
                                 .padding(.top)
                                 .shadow(
                                     color: Color.primary.opacity(0.3),
@@ -171,6 +171,7 @@ struct DetailView: View {
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
                                 
+                                
                             }
                         }
                         .listRowBackground(Color.clear)
@@ -190,8 +191,9 @@ struct DetailView: View {
                                         radius: 3,
                                         x: 0,
                                         y: 2)
-                                TextEditor(text: $dream.descr)
-                                    .frame(minHeight: 0, maxHeight: 150, alignment: .leading)
+                                TextField("Description", text:$dream.descr, axis: .vertical)
+                                    .lineLimit(1...40)
+                                    .frame(minWidth: 200, maxWidth: 300, minHeight: 20, maxHeight: 100)
                                     .disabled(true)
                                     .scrollContentBackground(.hidden)
                                     .font(.system(size: 15, weight: .bold, design: .rounded))
@@ -207,11 +209,9 @@ struct DetailView: View {
                         .mask {
                             RoundedRectangle(cornerRadius: 20)
                         }
+                    
                         
                     }
-                    .padding(.top, 100)
-                    .padding(.leading, 20)
-                    .padding(.trailing, 20)
                 }
                 
             }
