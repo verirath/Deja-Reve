@@ -110,32 +110,23 @@ struct ContentView: View {
                                 Image(systemName: "moon.stars.fill")
                                     .foregroundColor(.white)
                                 Spacer()
-                                
                             }
                         }
-                        ToolbarItem(placement: .bottomBar){
-                            HStack {
-                                NavigationLink(destination: Settings()) {
-                                    Text(LocalizedStringKey("settings"))
-                                        .foregroundColor(.white)
-                                        .padding()
-                                        .cornerRadius(10)
-                                    Image(systemName: "gear")
-                                        .foregroundColor(.white)
-                                        .font(.system(size: 15))
-                                }
-                            }.listRowBackground(Color.clear)
-                                .background(.ultraThinMaterial)
-                                .mask {
-                                    RoundedRectangle(cornerRadius: 20)
-                                }
-                        }
                         ToolbarItem{
-                            NavigationLink(destination: AddDream()) {
-                                Image(systemName: "plus")
-                                    .foregroundColor(.white)
-                                    .font(.system(size: 25))
-                                    .padding(.top)
+                           HStack {
+                               NavigationLink(destination: Settings()) {
+                                   Image(systemName: "gear")
+                                       .foregroundColor(.white)
+                                       .font(.system(size: 25))
+                                       .padding(.top)
+                               }
+                                NavigationLink(destination: AddDream()) {
+                                    Image(systemName: "plus")
+                                        .foregroundColor(.white)
+                                        .font(.system(size: 25))
+                                        .padding(.top)
+                                }
+                           
                             }
                         }
                     }
