@@ -10,8 +10,7 @@ import SwiftUI
 struct DetailView: View {
     
     @Bindable var dream: Dream
-    
-    @State var editing = false
+  @State var editing = false
     
     var body: some View {
        
@@ -25,89 +24,124 @@ struct DetailView: View {
                 }
                 ScrollView(.vertical, showsIndicators: false) {
                     if (editing) {
-                        
-                        VStack(spacing: 40) {
-                            VStack {
-                                Text("Edit the title of the dream")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .shadow(color: Color.primary.opacity(0.3), radius: 3, x: 0, y: 2)
-                                
-                                TextField("Title", text: $dream.title)
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                
-                            }  .listRowBackground(Color.clear)
+                        VStack(spacing: 20){
+                            
+                            VStack(alignment: .leading) {
+                                Section{
+                                    Text("Edit the title of the dream")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    TextField("Title", text: $dream.title)
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                    
+                                }
+                            }.listRowBackground(Color.clear)
                                 .padding()
                                 .background(.ultraThinMaterial)
                                 .mask {
                                     RoundedRectangle(cornerRadius: 20)
                                 }
-                                .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
+                                .padding(.top, 20)
+                                .padding(.bottom, 10)
+                                .padding(.leading, 30)
+                                .padding(.trailing, 50)
                             
                             HStack {
-                                Text("Edit the date of the dream")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .shadow(color: Color.primary.opacity(0.3), radius: 3, x: 0, y: 2)
-                                
-                                DatePicker(selection: $dream.timestamp, displayedComponents: .date) {}
-                                
-                                    .tint(.purple)
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                
-                            }  .listRowBackground(Color.clear)
-                                .padding()
-                                .background(.ultraThinMaterial)
-                                .mask {
-                                    RoundedRectangle(cornerRadius: 20)
+                                Section{
+                                    Text("Change the date of your dream")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    DatePicker(selection: $dream.timestamp, displayedComponents: .date) {}
+                                        .tint(.purple)
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
                                 }
-                                .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
-                            
-                            
-                            VStack {
-                                Text("Change the description of the dream")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .shadow(color: Color.primary.opacity(0.3), radius: 3, x: 0, y: 2)
-                                
-                                TextField("Description", text:$dream.descr, axis: .vertical)
-                                    .lineLimit(1...40)
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
-                                    .foregroundColor(.white)
-                                    .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
-                                
                             }.listRowBackground(Color.clear)
                                 .padding()
                                 .background(.ultraThinMaterial)
                                 .mask {
                                     RoundedRectangle(cornerRadius: 20)
                                 }
+                                .padding(.top, 20)
+                                .padding(.bottom, 10)
+                                .padding(.leading, 30)
+                                .padding(.trailing, 50)
                             
-                            VStack {
-                                Text("Change the mood of the dream")
-                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                            
+                            VStack(alignment: .leading) {
+                                Section{
+                                    Text("Change the description of your dream")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    
+                                    TextField("Description", text: $dream.descr, axis: .vertical)
+                                }  .font(.system(size: 15, weight: .bold, design: .rounded))
                                     .foregroundColor(.white)
-                                    .shadow(color: Color.primary.opacity(0.3), radius: 3, x: 0, y: 2)
-                                
-                                Picker("Mood", selection: $dream.mood) {
-                                    ForEach(Mood.allCases, id: \.self) { mood in
-                                        Text(mood.rawValue.capitalized)
+                            }.listRowBackground(Color.clear)
+                                .padding()
+                                .background(.ultraThinMaterial)
+                                .mask {
+                                    RoundedRectangle(cornerRadius: 20)
+                                }
+                                .padding(.top, 20)
+                                .padding(.bottom, 10)
+                                .padding(.leading, 30)
+                                .padding(.trailing, 50)
+                            
+                            VStack (alignment: .leading){
+                                Section{
+                                    Text("Which mood did your dream have?")
+                                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                        .shadow(
+                                            color: Color.primary.opacity(0.3),
+                                            radius: 3,
+                                            x: 0,
+                                            y: 2)
+                                    Picker("",selection: $dream.mood ) {
+                                        ForEach(Mood.allCases) { mood in
+                                            Text(mood.rawValue.capitalized)
+                                            
+                                        }
                                     }
+                                    .pickerStyle(.wheel)
+                                    .frame(minHeight: 100, maxHeight:150)
                                 }
-                                .pickerStyle(.wheel)
-                            }.listRowBackground(Color.clear)
-                                .padding()
-                                .background(.ultraThinMaterial)
-                                .mask {
-                                    RoundedRectangle(cornerRadius: 20)
+                            
                                 }
-                                .frame(minWidth: 200, maxWidth: 300, minHeight: 50, maxHeight: 150)
-                            
-                            
-                        }.frame(minWidth: 0, maxWidth: .infinity)
-                            .padding()
+                                .padding(.top, 20)
+                                .padding(.bottom, 10)
+                                .padding(.leading, 30)
+                                .padding(.trailing, 50)
+                          
+                        .listRowBackground(Color.clear)
+                        .padding()
+                        .background(.ultraThinMaterial)
+                        .mask {
+                            RoundedRectangle(cornerRadius: 20)
+                        }
+                        .padding(.top, 20)
+                        .padding(.bottom, 10)
+                        .padding(.leading, 30)
+                        .padding(.trailing, 50)
+                        
+                        }
                     }
                     else {
                         

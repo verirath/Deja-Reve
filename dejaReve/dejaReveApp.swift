@@ -36,8 +36,14 @@ struct dejaReveApp: App {
 }
 
 private func configureGlobalAppearances() {
+    
+    let backgroundImage = UIImage(named: "Stars")?.resizableImage(withCapInsets: UIEdgeInsets.zero, resizingMode: .stretch)
+    
     UILabel.appearance(whenContainedInInstancesOf: [UIDatePicker.self]).textColor = .white
     UILabel.appearance(whenContainedInInstancesOf: [UIPickerView.self]).textColor = .white
+    UINavigationBar.appearance().setBackgroundImage(backgroundImage, for: .default)
+    UINavigationBar.appearance().shadowImage = UIImage()
+    UINavigationBar.appearance().isTranslucent = true
     
 }
 
