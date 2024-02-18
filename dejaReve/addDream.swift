@@ -230,7 +230,7 @@ struct AddDream: View {
                     ToolbarItem(placement: .principal) {
                         HStack{
                             Text(LocalizedStringKey("headlineAddDream"))
-                                .font(.system(size: 35, weight: .bold, design: .rounded))
+                                .font(.system(size: 25, weight: .bold, design: .rounded))
                                 .foregroundColor(.white)
                                 .padding(.top)
                                 .shadow(
