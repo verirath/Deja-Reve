@@ -9,15 +9,16 @@ struct Settings: View {
     
     var body: some View {
         NavigationView {
-            ZStack { // Base layer for background
-                Image("Stars")
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-                    .opacity(0.8)
-                
-                Spacer()
-                
+            ZStack {
+                GeometryReader {geo in
+                    Image("Stars")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.8)
+                        .ignoresSafeArea()
+
+                }
+                    
                 VStack(alignment: .leading, spacing: 20) {
                     Toggle(isOn: $userPreferences.isFaceIDEnabled) {
                         Text(LocalizedStringKey("settingsFaceId"))
@@ -31,8 +32,6 @@ struct Settings: View {
                     }
                     .toggleStyle(SwitchToggleStyle(tint: .purple))
                     .padding()
-                    
-                    Spacer()
                     
                     Button(LocalizedStringKey("settingsContactButton")) {
                         let email = "verenarath@edu.aau.at"
@@ -59,30 +58,28 @@ struct Settings: View {
                     Spacer()
                         .padding()
                 }
-                .padding(.top, 1) // Adjust this value to match your design preferences
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(true)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    HStack{
-                        Text(LocalizedStringKey("settings"))
-                            .font(.system(size: 35, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .padding(.top)
-                            .shadow(
-                                color: Color.primary.opacity(0.3),
-                                radius: 3,
-                                x: 0,
-                                y: 2)
-                        Image(systemName: "moon.stars.fill")
-                            .foregroundColor(.white)
-                        Spacer()
-                        
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        HStack{
+                            Text(LocalizedStringKey("settings"))
+                                .font(.system(size: 35, weight: .bold, design: .rounded))
+                                .foregroundColor(.white)
+                                .padding(.top)
+                                .shadow(
+                                    color: Color.primary.opacity(0.3),
+                                    radius: 3,
+                                    x: 0,
+                                    y: 2)
+                            Image(systemName: "moon.stars.fill")
+                                .foregroundColor(.white)
+                                .padding(.top)
+                        }
                     }
+                    
                 }
-                
-            }
+            }.ignoresSafeArea(.all, edges: .bottom)
+          
             
         }
     }
