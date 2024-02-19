@@ -29,49 +29,52 @@ struct ContentView: View {
         Group{
             
             if !isUnlocked {
-                
-                VStack{
-                    Spacer()
-                    Text(LocalizedStringKey("welcome_message"))
-                        .multilineTextAlignment(.center)
-                        .font(.system(size: 35, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(
-                            color: Color.primary.opacity(0.3),
-                            radius: 3,
-                            x: 0,
-                            y: 2)
-                    
-                    Image(systemName: "powersleep")
-                        .font(.system(size: 35, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(
-                            color: Color.primary.opacity(0.3),
-                            radius: 3,
-                            x: 0,
-                            y: 2)
-                    
-                    Spacer()
-                    
-                    Button {
-                        authenticate()
+                ZStack{
+                    GeometryReader{geo in
+                        Image("Stars")
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .edgesIgnoringSafeArea(.all)
+                            .opacity(0.8)
                     }
-                label: {
-                    Text(LocalizedStringKey("unlock_message"))
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                    
-                    Image(systemName: "faceid")
-                        .font(.system(size: 20, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
+                    VStack{
+                        Spacer()
+                        Text(LocalizedStringKey("welcome_message"))
+                            .multilineTextAlignment(.center)
+                            .font(.system(size: 35, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        
+                        Image(systemName: "powersleep")
+                            .font(.system(size: 35, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                            .shadow(
+                                color: Color.primary.opacity(0.3),
+                                radius: 3,
+                                x: 0,
+                                y: 2)
+                        
+                        Spacer()
+                        
+                        Button {
+                            authenticate()
+                        }
+                    label: {
+                        Text(LocalizedStringKey("unlock_message"))
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                        
+                        Image(systemName: "faceid")
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .foregroundColor(.white)
+                    }
+                    }
                 }
-                } .background(
-                    Image("Stars")
-                        .resizable()
-                        .scaledToFill()
-                        .edgesIgnoringSafeArea(.all)
-                        .opacity(0.8)
-                )
+                
             }else{
                 NavigationView {
                     
@@ -91,7 +94,7 @@ struct ContentView: View {
                             .scaledToFill()
                             .ignoresSafeArea()
                             .opacity(0.8)
-                            .edgesIgnoringSafeArea(.all)
+                            .ignoresSafeArea()
                     )
                     .scrollContentBackground(.hidden)
                     .navigationBarTitleDisplayMode(.inline)
