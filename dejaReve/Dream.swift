@@ -14,11 +14,26 @@ enum Mood: String, Codable, CaseIterable, Identifiable {
     case Neutral
     case Nightmare
     case Funny
+    case Weird
     var id: Self { self }
     
     var localized: String {
             NSLocalizedString(self.rawValue, comment: "")
         }
+}
+
+enum Connection: String, Codable, CaseIterable, Identifiable{
+    case None
+    case Friends
+    case Family
+    case Work
+    case University
+    case Past
+    case Future
+    var id: Self {self}
+    var localized: String{
+        NSLocalizedString(self.rawValue, comment: "")
+    }
 }
 
 
@@ -28,11 +43,15 @@ enum Mood: String, Codable, CaseIterable, Identifiable {
     var title : String
     var descr: String
     var mood: Mood
+    var connection: Connection
+    var comments: String
     
-    init(timestamp: Date, title: String, descr: String, mood: Mood) {
+    init(timestamp: Date, title: String, descr: String, mood: Mood, connection: Connection, comments: String) {
         self.timestamp = timestamp
         self.title = title
         self.descr = descr
         self.mood = mood
+        self.connection = connection
+        self.comments = comments
     }
 }

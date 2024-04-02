@@ -31,3 +31,17 @@
 "Neutral" = "Neutral";
 "Nightmare" = "Alptraum";
 "Funny" = "Lustig";
+"Friends" = "Freunde";
+"Family" = "Familie";
+"Work" = "Arbeit";
+"Univeristy" = "Universität";
+"Past" = "Vergangenheit";
+"Future" = "Zukunft";
+"Further comments" = "Weitere Anmerkungen";
+"addDreamConnection" = "Gibt es Verknüpfungen zum Traum?";
+"addDreamComment" = "Gibt es weitere Anmerkungen?";
+"commentPlaceholder" = "Kommentar";
+"detailViewShowConnection" = "Die Verknüpfung zu deinem Traum war";
+"detailViewShowComment" = "Kommentare zu deinem Traum waren";
+"detailViewEditConnection" = "Ändere die Verknüpfung von deinem Traum";
+"detailViewEditComment" = "Ändere die Kommentare zu deinem Traum";

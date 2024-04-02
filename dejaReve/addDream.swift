@@ -11,6 +11,8 @@ struct AddDream: View {
     @State private var title = ""
     @State private var descr = ""
     @State private var mood = Mood.Happy
+    @State private var connection = Connection.None
+    @State private var comment = ""
     @State private var showDocumentCamera = false
     @State private var scannedImages = [UIImage]()
     
@@ -178,9 +180,62 @@ struct AddDream: View {
                         .padding(.leading, 30)
                         .padding(.trailing, 50)
                     
+                        VStack (alignment: .leading){
+                            Section{
+                                Text(LocalizedStringKey("addDreamConnection"))
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                Picker("",selection: $connection) {
+                                    ForEach(Connection.allCases) { connection in
+                                        Text(connection.localized)
+                                        
+                                    }
+                                }
+                                .pickerStyle(.wheel)
+                                .frame(minHeight: 100, maxHeight:150)
+                            }
+                        }.listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
+                            .padding(.leading, 30)
+                            .padding(.trailing, 50)
+                        
+                        VStack(alignment: .leading) {
+                            Section{
+                                Text(LocalizedStringKey("addDreamComment"))
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                    .shadow(
+                                        color: Color.primary.opacity(0.3),
+                                        radius: 3,
+                                        x: 0,
+                                        y: 2)
+                                TextField(LocalizedStringKey("commentPlaceholder"), text: $comment, axis: .vertical)
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                                
+                            }
+                        }.listRowBackground(Color.clear)
+                            .padding()
+                            .background(.ultraThinMaterial)
+                            .mask {
+                                RoundedRectangle(cornerRadius: 20)
+                            }
+                            .padding(.top, 20)
+                            .padding(.bottom, 10)
+                            .padding(.leading, 30)
+                            .padding(.trailing, 50)
                     
                     Button {
-                        addItem(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood))
+                        addItem(Dream(timestamp: dreamDate, title: title, descr: descr, mood: mood, connection: connection, comments: comment ))
                         dismiss()
                     }
                 label: {

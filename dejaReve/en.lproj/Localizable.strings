@@ -32,6 +32,18 @@
 "Neutral" = "Neutral";
 "Nightmare" = "Nightmare";
 "Funny" = "Funny";
-
-
+"Friends" = "Friends";
+"Family" = "Family";
+"Work" = "Work";
+"Univeristy" = "University";
+"Past" = "Past";
+"Future" = "Future";
+"Further comments" = "Further comments";
+"addDreamConnection" = "Are there connections to this dream?";
+"addDreamComment" = "Are there further comments?";
+"commentPlaceholder" = "Comment";
+"detailViewShowConnection" = "The Connection to your dream was";
+"detailViewShowComment" = "Comments on your dream where";
+"detailViewEditConnection" = "Change the connection in your dream";
+"detailViewEditComment" = "Change the comments on your dream";
 
