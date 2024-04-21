@@ -17,7 +17,7 @@ struct ContentView: View {
 
     
     @Environment(\.modelContext) private var modelContext
-    @Query private var dreams: [Dream]
+    @Query(sort: \Dream.timestamp, order: .reverse) private var dreams: [Dream]
     @State private var showingAddDream = false
     
     @State var isSheetPresented = false
