@@ -200,7 +200,6 @@ struct DetailView: View {
                         }
                     }
                     else {
-                        
                         VStack (spacing: 40){
                             HStack{
                                 Text(dream.title)
@@ -282,7 +281,7 @@ struct DetailView: View {
                                             x: 0,
                                             y: 2)
                                     
-                                    Text(dream.connection.localized)
+                                    Text(dream.connection?.localized ?? "")
                                         .font(.system(size: 15, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                 }

@@ -36,17 +36,16 @@ enum Connection: String, Codable, CaseIterable, Identifiable{
     }
 }
 
-
 @Model class Dream {
     let id = UUID()
     var timestamp: Date
     var title : String
     var descr: String
     var mood: Mood
-    var connection: Connection
-    var comments: String
+    var connection: Connection? = Connection.None
+    var comments: String = ""
     
-    init(timestamp: Date, title: String, descr: String, mood: Mood, connection: Connection, comments: String) {
+    init(timestamp: Date, title: String, descr: String, mood: Mood, connection: Connection = .None, comments: String = "") {
         self.timestamp = timestamp
         self.title = title
         self.descr = descr
